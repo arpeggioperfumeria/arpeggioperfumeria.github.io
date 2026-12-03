@@ -11,7 +11,7 @@ const FRASCO_INFO={
     fotos:[['img/frascos/27.webp','Por delante'],['img/frascos/27-atras.webp','Por detrás']],
     desc:'Nuestro frasco de vidrio, con tapa negra y la etiqueta de Arpeggio por delante y por detrás. Tu perfume va listo para usar con atomizador.',
     datos:[['Capacidad','30 ml'],['Material','Vidrio transparente'],['Tapa','Negra'],['Salida','Atomizador (spray)'],['Etiqueta','Arpeggio, por delante y por detrás']],
-    medidas:{alto:'',ancho:'',fondo:'',peso:''}
+    medidas:{alto:'10.5 cm',ancho:'4.5 cm',fondo:'',peso:'127 g'}
   },
   55:{
     nombre:'Atomizador de bolsillo',
