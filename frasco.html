@@ -74,7 +74,7 @@
 </main>
 
 <script src="datos.js?v=34"></script>
-<script src="frascos.js?v=4"></script>
+<script src="frascos.js?v=5"></script>
 <script src="comun.js?v=55"></script>
 <script>
 montarPiezas('frascos');
@@ -89,7 +89,7 @@ document.title=`${info.nombre} de ${ml} ml · Arpeggio`;
   document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`)})();
 $('#crumbs').innerHTML=`<a href="index.html">Inicio</a> / <a href="frascos.html">Frascos</a> / ${esc(info.nombre)} ${ml} ml`;
 
-const NOM={alto:'Alto',ancho:'Ancho',fondo:'Fondo',peso:'Peso'};
+const NOM={alto:'Alto',ancho:'Ancho',fondo:'Fondo',diametro:'Diámetro de la base',peso:'Peso'};
 const med=Object.entries(info.medidas||{}).filter(([,v])=>v);
 let html=`<div class="fhero">
   <div class="galeria">
