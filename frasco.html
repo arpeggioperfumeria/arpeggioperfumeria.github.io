@@ -75,7 +75,7 @@
 
 <script src="datos.js?v=34"></script>
 <script src="frascos.js?v=4"></script>
-<script src="comun.js?v=54"></script>
+<script src="comun.js?v=55"></script>
 <script>
 montarPiezas('frascos');
 const n=+new URLSearchParams(location.search).get('n');
@@ -93,8 +93,8 @@ const NOM={alto:'Alto',ancho:'Ancho',fondo:'Fondo',peso:'Peso'};
 const med=Object.entries(info.medidas||{}).filter(([,v])=>v);
 let html=`<div class="fhero">
   <div class="galeria">
-    <div class="photo"><img id="grande" src="${info.fotos[0][0]}?v=6" alt="${esc(info.nombre)} de ${ml} ml, ${esc(info.fotos[0][1].toLowerCase())}"></div>
-    ${info.fotos.length>1?`<div class="miniaturas">${info.fotos.map(([f,t],k)=>`<button class="${k?'':'on'}" data-k="${k}" aria-label="Ver ${esc(t.toLowerCase())}"><img src="${f}?v=6" alt=""></button>`).join('')}</div><p class="vista" id="vista">${esc(info.fotos[0][1])}</p>`:''}
+    <div class="photo"><img id="grande" src="${info.fotos[0][0]}?v=7" alt="${esc(info.nombre)} de ${ml} ml, ${esc(info.fotos[0][1].toLowerCase())}"></div>
+    ${info.fotos.length>1?`<div class="miniaturas">${info.fotos.map(([f,t],k)=>`<button class="${k?'':'on'}" data-k="${k}" aria-label="Ver ${esc(t.toLowerCase())}"><img src="${f}?v=7" alt=""></button>`).join('')}</div><p class="vista" id="vista">${esc(info.fotos[0][1])}</p>`:''}
   </div>
   <div>
     <p class="ml">${ml} ml</p>
@@ -109,7 +109,7 @@ html+=`<section class="block"><span class="label">Características</span><dl cla
 $('#frasco').innerHTML=html;
 const mini=document.querySelector('.miniaturas');
 if(mini)mini.onclick=e=>{const b=e.target.closest('button');if(!b)return;const [f,t]=info.fotos[+b.dataset.k];
-  $('#grande').src=f+'?v=6';$('#grande').alt=`${info.nombre} de ${ml} ml, ${t.toLowerCase()}`;$('#vista').textContent=t;
+  $('#grande').src=f+'?v=7';$('#grande').alt=`${info.nombre} de ${ml} ml, ${t.toLowerCase()}`;$('#vista').textContent=t;
   mini.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))};
 pintarConcho();
 </script>
