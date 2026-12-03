@@ -25,7 +25,7 @@
 <title>Ficha · Arpeggio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;900&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="estilo.css?v=42">
+<link rel="stylesheet" href="estilo.css?v=43">
 <style>
 .crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 0}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
@@ -127,7 +127,7 @@
 
 <script src="datos.js?v=34"></script>
 <script src="fichas.js?v=34"></script>
-<script src="comun.js?v=50"></script>
+<script src="comun.js?v=51"></script>
 <script>
 const c=new URLSearchParams(location.search).get('c');
 const p=BY[c];
@@ -173,7 +173,7 @@ let html=`<div class="fhero">
   <div>
     <p class="wordmark notranslate">${esc(p[2])}</p>
     <div class="titulo"><h1 class="notranslate">${esc(p[1])}</h1><div class="acciones"><button class="montar add-top" data-icono data-code="${c}" data-off="Agregar" data-on="En tu carrito ✓" aria-label="Agregar ${esc(p[1])} a tu carrito"></button><a class="wa-btn wa-top" href="${waLink(consulta)}" target="_blank" rel="noopener">${WAICON} Consultar por WhatsApp</a><a class="frasco-link" href="frascos.html">También puedes escoger el frasco →</a></div></div>
-    <div class="tags"><span class="tag ${genero=='H'?'h':'m'}">${genero=='H'?'Hombre':'Mujer'}</span><span class="tag f">${esc(p[4])}</span><span class="tag f">${sec.nombre}</span></div>
+    <div class="tags"><span class="tag ${genTag(p)[0]}">${genTag(p)[1]}</span><span class="tag f">${esc(p[4])}</span><span class="tag f">${sec.nombre}</span></div>
     <p class="label" style="margin:10px 0 0">Inspirado en ${esc(p[1])} · ${esc(p[2])}</p>
     <div class="compra"><p class="pr" data-precio="${c}">${precioHTML(mlDe(c))}</p>${PRECIOS[mlDe(c)][1]>PRECIOS[mlDe(c)][0]?`<span class="lanz">Precio de lanzamiento</span>`:''}
       <div class="tamano">${[30,10].map(ml=>`<button data-tam="${c}" data-ml="${ml}">${ml} ml</button>`).join('')}</div></div>

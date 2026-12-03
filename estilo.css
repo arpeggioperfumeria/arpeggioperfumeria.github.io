@@ -58,7 +58,7 @@ a{color:inherit}
 .kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin:0 0 8px;color:var(--accent)}
 .tags{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:2px 7px;font-weight:500}
-.tag.h{background:var(--tag-h)}.tag.m{background:var(--tag-m)}.tag.f{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.tag.h{background:var(--tag-h)}.tag.m{background:var(--tag-m)}.tag.u{background:linear-gradient(90deg,var(--tag-h),var(--tag-m))}.tag.f{background:#fff;color:var(--muted);border:1px solid var(--line)}
 .montar{all:unset;cursor:pointer;margin-top:auto;border:1px solid var(--ink);padding:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;display:flex;gap:8px;align-items:center;justify-content:center;color:var(--ink)}
 .montar:hover,.montar.on{background:var(--ink);color:var(--on-ink)}
 

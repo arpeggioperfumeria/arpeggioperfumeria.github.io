@@ -27,7 +27,7 @@
 <title>Catálogo · Arpeggio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;900&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="estilo.css?v=42">
+<link rel="stylesheet" href="estilo.css?v=43">
 <style>
 .crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 12px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
@@ -113,7 +113,7 @@
 </main>
 
 <script src="datos.js?v=34"></script>
-<script src="comun.js?v=50"></script>
+<script src="comun.js?v=51"></script>
 <script>
 const qs=new URLSearchParams(location.search);
 const st={g:['M','H'].includes(qs.get('g'))?qs.get('g'):'T',s:SECCIONES.some(x=>x.id==qs.get('s'))?qs.get('s'):'',f:qs.get('f')||'',m:PERFUMES.some(p=>p[2]==qs.get('m'))?qs.get('m'):''};
@@ -123,7 +123,7 @@ function pintar(){
   const q={};if(st.m)q.m=st.m;if(st.g!='T')q.g=st.g;if(st.s)q.s=st.s;if(st.f)q.f=st.f;
   history.replaceState(null,'',cat(q));
   // m = marca: viene de la franja "Inspirados en" del inicio.
-  const genero=PERFUMES.filter(p=>(st.g=='T'||p[3]==st.g)&&(!st.m||p[2]==st.m));
+  const genero=PERFUMES.filter(p=>(st.g=='T'||esGen(p,st.g))&&(!st.m||p[2]==st.m));
   const sec=st.s?SECCIONES.find(x=>x.id==st.s):null;
   const gNom={M:'Para Ella',H:'Para Él'}[st.g];
 
@@ -142,7 +142,7 @@ function pintar(){
   const secM=st.s||(st.m?seccionDe(st.m):'');
   $('#marcas').hidden=!secM;
   if(secM){
-    const n={};PERFUMES.filter(p=>(st.g=='T'||p[3]==st.g)&&p[6]==secM).forEach(p=>n[p[2]]=(n[p[2]]||0)+1);
+    const n={};PERFUMES.filter(p=>(st.g=='T'||esGen(p,st.g))&&p[6]==secM).forEach(p=>n[p[2]]=(n[p[2]]||0)+1);
     const marcas=Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b));
     const total=marcas.reduce((t,m)=>t+n[m],0);
     $('#marcas .lab').firstChild.textContent=`Marcas · ${SECCIONES.find(x=>x.id==secM).nombre} (${marcas.length})`;

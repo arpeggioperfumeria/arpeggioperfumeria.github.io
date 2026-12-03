@@ -13,6 +13,10 @@ const seccionDe=marca=>ARABES.includes(marca)?'arabes':NICHO.includes(marca)?'ni
 
 
 const BY={};PERFUMES.forEach(p=>{p[6]=seccionDe(p[2]);BY[p[0]]=p});
+// Perfumes unisex: salen con la etiqueta Unisex y aparecen en Él y en Ella.
+const UNISEX=new Set(['E87']);
+const esGen=(p,g)=>p[3]==g||UNISEX.has(p[0]);
+const genTag=p=>UNISEX.has(p[0])?['u','Unisex']:p[3]=='H'?['h','Hombre']:['m','Mujer'];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const img=c=>BY[c]&&BY[c][5]?`<img src="img/${c}.webp" alt="${esc(BY[c][1])}, ${esc(BY[c][2])}" loading="lazy">`:'';
@@ -125,7 +129,7 @@ function card(c){
   const sec=SECCIONES.find(s=>s.id==p[6]).nombre;
   return `<article class="card"><a class="ph" href="${ficha(c)}" aria-label="Ver ficha de ${esc(p[1])}">${img(c)||'<span class="nofoto">Foto muy pronto</span>'}</a>
     <a class="nm notranslate" href="${ficha(c)}">${esc(p[1])}</a><div class="mk"><span class="notranslate">${esc(p[2])}</span> <span class="nw">· 30 ml</span></div>
-    <div class="tags"><span class="tag ${p[3]=='H'?'h':'m'}">${p[3]=='H'?'Hombre':'Mujer'}</span><span class="tag f">${esc(p[4])}</span>${p[6]!='disenador'?`<span class="tag f">${sec}</span>`:''}</div>
+    <div class="tags"><span class="tag ${genTag(p)[0]}">${genTag(p)[1]}</span><span class="tag f">${esc(p[4])}</span>${p[6]!='disenador'?`<span class="tag f">${sec}</span>`:''}</div>
     <button class="montar" data-code="${c}"></button></article>`;
 }
 
@@ -197,7 +201,7 @@ function montarPiezas(activo){
     const q=norm(e.target.value.trim()),box=$('#results');
     if(q.length<2){box.classList.remove('on');return}
     const hits=PERFUMES.filter(p=>norm(p[1]+' '+p[2]).includes(q)).slice(0,30);
-    box.innerHTML=hits.length?hits.map(p=>`<div class="res"><a class="ir" href="${ficha(p[0])}" aria-label="Ver ficha de ${esc(p[1])}"><div class="th">${img(p[0])}</div><div><b class="notranslate">${esc(p[1])}</b><span><span class="notranslate">${esc(p[2])}</span> · ${p[3]=='H'?'Hombre':'Mujer'}</span></div></a><button class="montar" data-code="${p[0]}" style="padding:7px 10px;font-size:10px"></button></div>`).join('')
+    box.innerHTML=hits.length?hits.map(p=>`<div class="res"><a class="ir" href="${ficha(p[0])}" aria-label="Ver ficha de ${esc(p[1])}"><div class="th">${img(p[0])}</div><div><b class="notranslate">${esc(p[1])}</b><span><span class="notranslate">${esc(p[2])}</span> · ${genTag(p)[1]}</span></div></a><button class="montar" data-code="${p[0]}" style="padding:7px 10px;font-size:10px"></button></div>`).join('')
       :`<div class="empty">No lo encontramos. <a href="${waLink('Hola Arpeggio, ¿tienen '+e.target.value.trim()+'?')}" target="_blank" rel="noopener">Pídelo por WhatsApp</a></div>`;
     box.classList.add('on');pintarConcho();
   });
