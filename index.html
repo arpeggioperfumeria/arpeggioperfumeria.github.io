@@ -1,292 +1,874 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#121212">
-<meta name="description" content="Arpeggio, perfumería en Santo Domingo: perfumes inspirados con su ficha completa. Agrega tus favoritos al carrito y pide por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arpeggio · Perfumería en Santo Domingo</title>
+<meta name="description" content="Arpeggio, perfumería en Santo Domingo: más de 380 aromas en nuestro frasco de 30 ml. Pídelos por WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Arpeggio · Perfumería"><meta property="og:description" content="Más de 380 aromas en nuestro frasco de 30 ml. Pídelos por WhatsApp en Santo Domingo."><meta property="og:image" content="https://arpeggioperfumeria.github.io/iconos/compartir.jpg?v=2"><meta property="og:url" content="https://arpeggioperfumeria.github.io/">
 <link rel="canonical" href="https://arpeggioperfumeria.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Arpeggio · Perfumería">
-<meta property="og:locale" content="es_DO">
-<meta property="og:title" content="Arpeggio · Perfumería en Santo Domingo">
-<meta property="og:description" content="Más de 380 perfumes inspirados en los grandes, cada uno con su ficha completa. Agrega tus favoritos al carrito y pide por WhatsApp en Santo Domingo.">
-<meta property="og:url" content="https://arpeggioperfumeria.github.io/">
-<meta property="og:image" content="https://arpeggioperfumeria.github.io/iconos/compartir.jpg?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Frascos de perfume Arpeggio de 30 ml">
-<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Arpeggio · Perfumería", "description": "Perfumería en Santo Domingo: perfumes inspirados con su ficha completa, pedidos por WhatsApp.", "url": "https://arpeggioperfumeria.github.io/", "logo": "https://arpeggioperfumeria.github.io/iconos/icono-512.png", "image": "https://arpeggioperfumeria.github.io/iconos/compartir.jpg?v=2", "telephone": "+18292324326", "currenciesAccepted": "DOP", "address": {"@type": "PostalAddress", "addressLocality": "Santo Domingo", "addressCountry": "DO"}, "areaServed": "Santo Domingo", "sameAs": ["https://www.instagram.com/arpeggio.perfums/"]}</script>
+<meta name="description" content="Arpeggio perfumería: más de 380 aromas de diseñador, árabes y nicho en nuestro frasco de 30 ml.">
+<meta name="theme-color" content="#09090b">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="iconos/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="icon" href="img/iconos/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arpeggio">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Arpeggio · Perfumería en Santo Domingo</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Arpeggio · Perfumería", "description": "Perfumería en Santo Domingo: perfumes inspirados con su ficha completa, pedidos por WhatsApp.", "url": "https://arpeggioperfumeria.github.io/", "logo": "https://arpeggioperfumeria.github.io/iconos/icono-512.png", "image": "https://arpeggioperfumeria.github.io/iconos/compartir.jpg?v=2", "telephone": "+18292324326", "currenciesAccepted": "DOP", "address": {"@type": "PostalAddress", "addressLocality": "Santo Domingo", "addressCountry": "DO"}, "areaServed": "Santo Domingo", "sameAs": ["https://www.instagram.com/arpeggio.perfums/"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;900&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="estilo.css?v=43">
+<link rel="preload" href="img/bodoni.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-/* ---------- Banner rotativo ---------- */
-.hero{margin-top:14px;position:relative;overflow:hidden;touch-action:pan-y;border:1px solid var(--line)}
-.track{display:flex;transition:transform .6s cubic-bezier(.6,0,.2,1)}
-.slide{flex:0 0 100%;min-height:440px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff}
-.slide .txt{background:var(--tint);padding:44px 48px;display:flex;flex-direction:column;justify-content:center}
-.slide.dark .txt{background:var(--ink) url(iconos/textura-azul.jpg) center/cover;color:var(--on-ink)}
-.slide.dark .kick{color:var(--amarillo)}
-/* Diapositiva de marca: el logo grande cruza la línea y se funde con el fondo del texto */
-.slide.marca{background:linear-gradient(to right,var(--tint) 0 45%,#fff 45%);position:relative}
-.slide.marca .txt{background:transparent;position:relative;z-index:2}
-.stage.poster{position:relative;padding:0;overflow:visible;background:transparent}
-.slide.marca .stage.poster img{position:absolute;top:50%;left:50%;height:705px;width:auto;max-width:none;transform:translate(-50%,-50%);mix-blend-mode:multiply;pointer-events:none}
-.slide.dark .sub{color:rgba(255,255,255,.9)}
-.slide.dark .btn{background:var(--on-ink);color:var(--ink)}
-.slide.alt .txt{background:var(--tint2)}
-.slide :is(h1,h2){font-family:var(--display);font-weight:500;font-size:58px;line-height:.98;margin:0 0 14px;text-wrap:balance}
-.slide .sub{font-size:16px;max-width:36ch;margin:0 0 24px;color:var(--muted)}
-.slide .btn{align-self:flex-start}
-.stage{display:flex;align-items:flex-end;justify-content:center;gap:3%;padding:34px 28px 40px;background:#fff}
-.stage img{height:340px;width:auto;max-width:23%;object-fit:contain;object-position:bottom}
-.stage img:nth-child(odd){height:290px}
-/* Diapositiva del frasco Arpeggio: foto en fondo blanco, se funde con la diapositiva */
-.stage.fotos{align-items:center;padding:20px 28px}
-.stage.fotos img{height:410px;max-width:none;mix-blend-mode:multiply}
-.stage.big{align-items:center}
-.stage .carro-big{width:min(100%,320px);color:#111}
-.dots{position:absolute;right:22px;bottom:16px;display:flex;gap:10px;z-index:3}
-.dots button{all:unset;cursor:pointer;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
-.dots button.on{background:var(--ink)}
+@font-face{font-family:"Bodoni";src:url("img/bodoni.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@property --c{syntax:'<color>';inherits:true;initial-value:#7a5b3a}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#1a120a}
+:root{--c:#7a5b3a;--c2:#1a120a;--ink:#f4f1ea;--mute:rgba(244,241,234,.62);--line:rgba(255,255,255,.16);
+  --serif:"Bodoni","Didot","Bodoni 72",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  transition:--c 1.1s ease,--c2 1.1s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#08080a;color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.grano{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grano 1s steps(4) infinite}
+@keyframes grano{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 
-/* ---------- Categorías ---------- */
-.sec{margin-top:22px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.cat{text-decoration:none;color:var(--on-ink);display:flex;flex-direction:column;border:1px solid var(--line)}
-.cat .pic{height:clamp(190px,23vw,290px);display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:10% 8% 7%;background:#fff;overflow:hidden}
-.cat .pic img{height:90%;width:auto;max-width:40%;object-fit:contain;transition:transform .35s}
-.cat .pic img:nth-child(odd){height:74%}
-.cat:hover .pic img{transform:translateY(-6px)}
-.cat .lbl{background:var(--ink);text-align:center;padding:16px 10px 20px}
-.cat .lbl i{display:block;width:44px;height:1px;background:var(--accent);margin:0 auto 12px}
-.cat .lbl b{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:.04em}
-.cat .lbl small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-ink-muted);margin-top:2px}
+/* ---------- carga ---------- */
+.carga{position:fixed;inset:0;z-index:100;background:#08080a;display:grid;place-items:center;transition:opacity .8s,visibility 0s .8s}
+.carga.fuera{opacity:0;visibility:hidden}
+.carga div{width:min(260px,60vw);text-align:center}
+.carga img{width:100%}
+.carga i{display:block;height:1px;background:var(--line);margin-top:22px;overflow:hidden}
+.carga i::after{content:"";display:block;height:100%;width:40%;background:var(--ink);animation:barra 1.1s ease-in-out infinite}
+@keyframes barra{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 
-/* ---------- Marcas ---------- */
-.brands{border-bottom:1px solid var(--line);padding:26px 0}
-.brands .lab{text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.brands .hint{text-align:center;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:10px}
-.brands .franja{padding:0 30px}
-/* margin y no gap: así la segunda copia empieza justo en la mitad y la vuelta no salta */
-.marquee{align-items:center;padding:6px 0}
-.marquee a{flex:none;margin-right:64px;color:inherit;text-decoration:none;font-size:28px;white-space:nowrap}
-.marquee a:hover{color:var(--accent)}
-.marquee a.m-esp,.marquee a.m-neg{font-size:22px}
-@media (max-width:640px){.brands .franja{padding:0}.brands .fl{display:none}.marquee a{margin-right:40px}.marquee a{font-size:23px}.marquee a.m-esp,.marquee a.m-neg{font-size:18px}}
+/* ---------- cabecera ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;
+  padding:16px clamp(16px,3vw,40px);transition:background .4s,backdrop-filter .4s}
+header.fondo{background:rgba(8,8,10,.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.logo{height:24px;display:block}
+.nav{display:flex;justify-content:center;gap:clamp(12px,2vw,30px)}
+.nav button{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:6px 0;position:relative;transition:color .3s}
+.nav button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .4s}
+.nav button:hover,.nav button.on{color:var(--ink)}
+.nav button.on::after{transform:scaleX(1)}
+.acc{display:flex;gap:8px;align-items:center}
+.ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:background .3s,border-color .3s}
+.ico:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+.ico svg{width:18px;height:18px}
+.ico .n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--ink);color:#111;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.ico .n[hidden]{display:none}
+.menu{display:none}
 
-/* ---------- Favoritos ---------- */
-.h-sec{text-align:center;margin:0 0 22px}
-.h-sec .thin{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;letter-spacing:.06em;text-transform:uppercase}
-.h-sec .bold{font-family:var(--display);font-weight:600;font-size:46px;line-height:1;letter-spacing:.04em;text-transform:uppercase}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:48px}
-.panel{border:1px solid var(--line)}
-.panel .band{background:var(--tint);padding:30px 20px 24px}
-.panel.h .band{background:var(--tint2)}
-.panel .h-sec{margin:0}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 8px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 18px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail .card{scroll-snap-align:start}
-.panel .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px 22px}
-.rail-dots{display:flex;gap:8px}
-.rail-dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
-.rail-dots button.on{background:var(--ink)}
-.panel .foot .btn{padding:11px 18px;font-size:12px}
+/* ---------- carrusel ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(110% 62% at 50% 106%, color-mix(in srgb,var(--c) 70%, transparent) 0%, transparent 60%),
+             radial-gradient(90% 70% at 50% 28%, color-mix(in srgb,var(--c2) 70%, #17171c) 0%, #08080a 72%)}
+.piso{position:absolute;left:-20%;right:-20%;bottom:0;height:40%;z-index:-1;
+  background:linear-gradient(to bottom,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%,transparent),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 90px);
+  transform:perspective(500px) rotateX(64deg);transform-origin:50% 0;
+  -webkit-mask:linear-gradient(to bottom,#000,transparent 85%);mask:linear-gradient(to bottom,#000,transparent 85%)}
+.filtros{position:absolute;left:0;right:0;top:76px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:rgba(0,0,0,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg button{padding:7px 14px;border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:.3s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#111}
+.fila-seg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fams{display:flex;gap:6px;max-width:min(1100px,100%);overflow-x:auto;scrollbar-width:none;padding:2px 24px;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.fams::-webkit-scrollbar{display:none}
+.fams button{flex:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:11.5px;color:var(--mute);transition:.3s;white-space:nowrap}
+.fams button:hover{color:var(--ink);border-color:rgba(255,255,255,.4)}
+.fams button.on{color:#111;background:color-mix(in srgb,var(--c) 55%, white);border-color:transparent}
+.fams small{opacity:.6;margin-left:5px}
 
-/* ---------- Tres tarjetas ---------- */
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}
-.tc{position:relative;padding:0 26px 26px}
-.tc:before{content:"";position:absolute;inset:44px 0 0 0;border:1px solid var(--line)}
-.tc .hd{position:relative;text-align:center;background:#fff;margin:0 auto 14px;padding:0 14px;width:max-content;max-width:100%}
-.tc .hd small{display:block;font-size:17px;letter-spacing:.06em;font-family:var(--display);font-style:italic;color:var(--muted)}
-.tc .hd b{display:block;font-family:var(--display);font-weight:600;font-size:36px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
-.tc .im{position:relative;height:clamp(340px,32vw,420px);display:flex;align-items:center;justify-content:center;gap:3%;padding:8% 6% 24%;background:#fff;border-top:3px solid var(--accent)}
-.tc .im img{height:80%;width:auto;max-width:44%;object-fit:contain}
-.tc .im img:nth-child(2){height:92%}
-.tc .im .btn{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;padding:14px 26px}
+.scene{position:absolute;left:50%;top:51%;width:0;height:0;perspective:1500px;perspective-origin:50% 25%}
+.b{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);margin:calc(var(--bh)*-.55) 0 0 calc(var(--bw)*-.5);cursor:pointer;
+  transition:transform 1s cubic-bezier(.19,.85,.2,1),filter 1s,opacity .8s;will-change:transform}
+.b .f{position:relative;width:100%;height:100%;animation:flot 5s ease-in-out infinite;animation-delay:var(--d)}
+.b img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  -webkit-box-reflect:below 4px linear-gradient(transparent 66%,rgba(255,255,255,.2))}
+.brillo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
+  -webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 47%,rgba(255,255,255,.1) 52%,transparent 60%) 0 0/300% 100%;
+  animation:barrido 5.5s ease-in-out infinite;mix-blend-mode:overlay}
+.b.centro .brillo{opacity:1}
+@keyframes barrido{0%,35%{background-position:110% 0}75%,100%{background-position:-10% 0}}
+@keyframes flot{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.b.entra{animation:entra .9s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:var(--e)}
+@keyframes entra{from{opacity:0;translate:0 80px}}
+.halo{position:absolute;left:50%;top:calc(51% + var(--bh)*.45*1.32);width:min(560px,90vw);height:90px;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 85%, white),transparent);filter:blur(18px);opacity:.7}
+.halo::after{content:"";position:absolute;inset:26px 26%;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 50%, white);filter:blur(.6px);opacity:.75}
 
+.info{position:absolute;left:0;right:0;bottom:max(5vh,28px);text-align:center;z-index:5;padding:0 16px}
+.info .marca{font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--mute)}
+.info h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.2vw,72px);line-height:1;margin:10px 0 12px;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.acciones{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(255,255,255,.38);text-decoration:none;transition:.3s;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.lleno{background:var(--ink);color:#111;border-color:var(--ink)}
+.btn.lleno:hover{background:#fff}
+.btn.on{background:color-mix(in srgb,var(--c) 60%, white);color:#111;border-color:transparent}
+.btn svg{width:16px;height:16px}
+.info>*{transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.info.cambia>*{opacity:0;transform:translateY(12px)}
+.contador{position:absolute;left:clamp(16px,3vw,40px);bottom:max(5vh,28px);z-index:5;font-family:var(--serif);font-size:15px;letter-spacing:.08em}
+.contador b{font-size:34px;font-weight:500;display:block;line-height:1}
+.contador span{color:var(--mute)}
+.contador i{display:block;width:120px;height:1px;background:var(--line);margin-top:12px}
+.contador i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ink);transition:width .8s}
+.flecha{position:absolute;top:51%;z-index:5;width:56px;height:56px;translate:0 -50%;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;transition:.3s}
+.flecha:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.flecha.izq{left:clamp(12px,3vw,40px)}.flecha.der{right:clamp(12px,3vw,40px)}
+.flecha svg{width:18px;height:18px}
+.vacio{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;color:var(--mute);font-size:15px;white-space:nowrap}
+.baja{position:absolute;right:clamp(16px,3vw,40px);bottom:max(5vh,28px);z-index:5;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.baja i{width:1px;height:40px;background:linear-gradient(var(--ink),transparent);animation:cae 2s ease-in-out infinite;transform-origin:top}
+@keyframes cae{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- detalle ---------- */
+.det{position:fixed;inset:0;z-index:70;visibility:hidden;overflow:hidden auto;overscroll-behavior:contain;
+  background:radial-gradient(60% 55% at 50% 58%, color-mix(in srgb,var(--c) 42%, #1d1d22) 0%, color-mix(in srgb,var(--c) 22%, #121215) 55%, color-mix(in srgb,var(--c2) 60%, #0a0a0c) 100%);
+  clip-path:circle(0% at var(--ox,50%) var(--oy,55%));transition:clip-path .85s cubic-bezier(.7,0,.2,1),visibility 0s .85s}
+.det.abierto{visibility:visible;clip-path:circle(150% at var(--ox,50%) var(--oy,55%));transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.det .gig{position:fixed;left:50%;top:48%;translate:-50% -50%;white-space:nowrap;pointer-events:none;
+  font-family:var(--serif);font-weight:800;font-size:clamp(80px,16vw,280px);letter-spacing:-.02em;line-height:.85;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.13);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.det:not(.abierto) .gig{transform:translateX(12%)}
+.det .esc{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:3vw;padding:110px clamp(70px,6vw,100px) 120px;align-items:center}
+.det .frasco{grid-column:2;grid-row:1;height:min(50vh,500px);display:grid;place-items:center;perspective:1200px;opacity:0;transform:translateY(60px) scale(.7) rotate(-14deg);
+  transition:transform 1.2s cubic-bezier(.2,.9,.2,1) .2s,opacity .6s .2s}
+.det.abierto .frasco{opacity:1;transform:none}
+.det .gira{height:100%;transform-style:preserve-3d;transition:transform .5s ease-out}
+.det .gira .f{position:relative;height:100%;aspect-ratio:var(--ar,.6);max-width:min(100%,340px);animation:flot 6s ease-in-out infinite;rotate:-8deg}
+.det .gira img{width:100%;height:100%;object-fit:contain;transition:opacity .4s;filter:drop-shadow(0 50px 50px rgba(0,0,0,.45)) drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.det .gira .brillo{opacity:.7;-webkit-mask-position:50% 50%;mask-position:50% 50%}
+.det .izq,.det .der{opacity:0;transform:translateY(24px);transition:.7s .65s}
+.det.abierto .izq,.det.abierto .der{opacity:1;transform:none}
+.det .izq{grid-column:1;grid-row:1}
+.det .der{grid-column:3;grid-row:1}
+.det .marca{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.det h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,3.6vw,56px);line-height:1.02;margin:12px 0 16px}
+.det .izq p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.86);max-width:42ch}
+.det .izq .tags{justify-content:flex-start;margin-top:18px}
+.det .izq .tag{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.85)}
+.opina{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:34px;max-width:480px}
+.opina h4{font-size:10.5px;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;font-weight:500;opacity:.8;margin-bottom:10px}
+.opina .pct{font-family:var(--serif);font-size:44px;line-height:1;font-weight:600;white-space:nowrap}
+.opina .pct small{font-family:var(--sans,inherit);font-size:12px;letter-spacing:.06em;font-weight:400;opacity:.8;margin-left:6px}
+.opina .tira{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:12px 0 8px;background:rgba(255,255,255,.1)}
+.opina .tira i{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.opina .ley{font-size:11.5px;line-height:1.6;opacity:.75}
+.opina .cols{display:flex;align-items:flex-end;gap:7px;height:64px}
+.opina .cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.opina .cols i{width:100%;max-width:22px;border-radius:4px 4px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);opacity:.45}
+.opina .cols div.top i{opacity:1}
+.opina .cols span{font-size:9.5px;letter-spacing:.04em;opacity:.65}
+.opina .cols div.top span{opacity:1}
+.opina .ideal{font-size:12.5px;margin-top:10px;opacity:.9}
+.notas{display:flex;flex-direction:column;gap:16px}
+.notas div{border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.notas b{display:block;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:6px;opacity:.8;font-weight:500}
+.notas span{font-size:14.5px;line-height:1.5}
+.acordes{margin-top:26px;display:flex;flex-direction:column;gap:6px}
+.acordes h4{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;opacity:.8;margin-bottom:4px}
+.acordes div{height:22px;border-radius:4px;display:flex;align-items:center;padding:0 9px;font-size:11.5px;color:#1a1a1a;font-weight:500;
+  width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pie{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 16px max(18px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(0,0,0,.6) 45%)}
+.det .btn{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.det .btn.lleno{background:#fff;color:#111;border-color:#fff}
+.det .btn.on{background:color-mix(in srgb,var(--c) 45%, white);color:#111;border-color:transparent}
+.tam{display:flex;padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
+.tam button{padding:9px 14px;border-radius:99px;font-size:11.5px;letter-spacing:.1em}
+.tam button.on{background:#fff;color:#111}
+.tam button small{opacity:.7;margin-left:4px}
+.cerrar{position:fixed;right:clamp(14px,3vw,36px);top:18px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;background:rgba(0,0,0,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cerrar svg{width:16px;height:16px}
+.det .navd{position:fixed;top:50%;z-index:3;translate:0 -50%;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;background:rgba(0,0,0,.12)}
+.det .navd.a{left:clamp(10px,1.5vw,22px)}.det .navd.s{right:clamp(10px,1.5vw,22px)}
+.det .navd svg{width:16px;height:16px}
+
+/* ---------- fila diagonal ---------- */
+.fila{position:relative;height:340vh}
+.fila .peg{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:linear-gradient(to bottom,#08080a 0%,#141418 52%,#dedad2 52.15%,#b9b4aa 100%)}
+.fila .peg::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 65% at 55% 45%,transparent 35%,rgba(0,0,0,.55));pointer-events:none}
+.fila .cam{position:absolute;left:60%;top:62%;perspective:900px;perspective-origin:50% -40%}
+.fila .tren{position:absolute;transform-style:preserve-3d}
+.fila .tren img{position:absolute;height:clamp(180px,34vh,330px);left:0;bottom:0;cursor:pointer;
+  -webkit-box-reflect:below 2px linear-gradient(transparent 55%,rgba(255,255,255,.4))}
+.fila .tit{position:absolute;left:clamp(18px,5vw,70px);bottom:6vh;z-index:3;color:#111;pointer-events:none}
+.fila .tit small{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase}
+.fila .tit h3{font-family:var(--serif);font-weight:800;font-size:clamp(44px,7.5vw,124px);line-height:.9;text-transform:uppercase;margin-top:10px}
+.fila .ttop{position:absolute;left:clamp(18px,5vw,70px);top:110px;z-index:3;max-width:34ch;color:var(--mute);font-size:15px;line-height:1.6}
+.fila .ttop b{display:block;color:var(--ink);font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:6px}
+
+/* ---------- frascos ---------- */
+.frascos{position:relative;background:radial-gradient(70% 60% at 50% 40%,#1b1b20,#08080a 75%);padding:16vh clamp(18px,5vw,70px);overflow:hidden}
+.frascos .cab{text-align:center;margin-bottom:8vh}
+.frascos .cab small{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.frascos .cab h3{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,92px);line-height:.95;margin-top:12px}
+.lfr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:5vw;max-width:1200px;margin:0 auto}
+.fr{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fr .esc3d{height:min(52vh,480px);aspect-ratio:.62;perspective:1200px;position:relative}
+.fr .esc3d{cursor:grab;touch-action:pan-y}.fr .esc3d:active{cursor:grabbing}
+.fr .flota{position:absolute;inset:0;transform-style:preserve-3d;animation:flot 6s ease-in-out infinite}
+.fr .giro{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.fr .giro .luz{position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;mix-blend-mode:screen;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:300% 100%;background-position:var(--lx,50%) 0;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.fr .giro img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 40px 40px rgba(0,0,0,.6))}
+.fr .giro img.atras{transform:rotateY(180deg)}
+@keyframes giro{to{transform:rotateY(360deg)}}
+.fr .sombra{width:70%;height:30px;margin-top:-10px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
+.fr h4{font-family:var(--serif);font-weight:500;font-size:32px;margin:26px 0 10px}
+.fr p{color:var(--mute);font-size:15px;line-height:1.6;max-width:40ch}
+.fr dl{display:grid;grid-template-columns:auto auto;gap:6px 18px;margin:18px 0 22px;font-size:13px;text-align:left}
+.fr dt{color:var(--mute);letter-spacing:.08em}
+.fr .btn.on{background:var(--ink);color:#111}
+
+/* ---------- cómo pedir / preguntas ---------- */
+.como{background:#efebe3;color:#141414;padding:14vh clamp(18px,5vw,70px)}
+.como h3,.faq h3{font-family:var(--serif);font-weight:800;font-size:clamp(40px,6vw,92px);line-height:.92;text-transform:uppercase}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:3vw;margin-top:7vh}
+.paso{border-top:1px solid rgba(0,0,0,.3);padding-top:18px}
+.paso b{font-family:var(--serif);font-size:56px;font-weight:500;line-height:1;display:block;margin-bottom:14px}
+.paso h5{font-size:16px;margin-bottom:8px}
+.paso p{font-size:15px;line-height:1.6;opacity:.8}
+.faq{background:#b9b4aa;color:#111;padding:14vh clamp(18px,5vw,70px);display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
+.faq details{border-top:1px solid rgba(0,0,0,.35);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid rgba(0,0,0,.35)}
+.faq summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px;font-size:15px;line-height:1.6;max-width:56ch}
+footer{background:#08080a;padding:60px clamp(18px,5vw,70px) 40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+footer .logo{height:30px;margin-bottom:18px}
+footer p{color:var(--mute);font-size:14px;line-height:1.7}
+footer .redes{display:flex;gap:10px}
+
+/* ---------- buscador / carrito ---------- */
+.capa{position:fixed;inset:0;z-index:80;background:rgba(5,5,7,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.capa.on{opacity:1;visibility:visible;transition:opacity .4s}
+.busca{padding:90px clamp(18px,6vw,90px) 40px;height:100%;overflow:auto}
+.busca input{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:var(--ink);font-family:var(--serif);font-size:clamp(30px,5vw,64px);padding:8px 0 14px;outline:none;border-radius:0}
+.busca input::placeholder{color:rgba(255,255,255,.3)}
+.busca .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:30px}
+.busca .res button{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 8px;border-radius:14px;transition:background .3s}
+.busca .res button:hover{background:rgba(255,255,255,.07)}
+.busca .res img{height:150px;width:100%;object-fit:contain;margin-bottom:10px}
+.busca .res b{font-family:var(--serif);font-weight:500;font-size:17px}
+.busca .res span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.busca .nada{margin-top:30px;color:var(--mute);font-size:16px}
+.busca .nada a{color:var(--ink)}
+.cajon{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100vw);background:#111114;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.cajon.on{transform:none}
+.cajon .cab{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 14px}
+.cajon h3{font-family:var(--serif);font-weight:500;font-size:28px}
+.cajon h3 small{font-family:var(--sans);font-size:12px;color:var(--mute);margin-left:8px;letter-spacing:.1em}
+.cajon .lista{flex:1;overflow:auto;padding:0 22px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci img{width:64px;height:80px;object-fit:contain}
+.ci b{font-family:var(--serif);font-weight:500;font-size:17px;display:block}
+.ci [data-ver]{cursor:pointer}.ci img[data-ver]{transition:transform .3s}.ci img[data-ver]:hover{transform:scale(1.06)}
+.ci b i{font-family:var(--sans);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#e5c98d;margin-left:6px;white-space:nowrap}
+.ci span{font-size:12px;color:var(--mute)}
+.ci .ctl{display:flex;gap:6px;margin-top:8px;align-items:center}
+.ci .ctl button{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px}
+.ci .ctl button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.ci .pr{text-align:right;font-size:14px}
+.ci .pr button{display:block;margin:8px 0 0 auto;font-size:11px;color:var(--mute);text-decoration:underline}
+.cajon .vac{color:var(--mute);font-size:15px;line-height:1.6;padding:30px 0}
+.cajon .tot{padding:18px 22px max(22px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cajon .tot:empty{display:none}
+.cajon .tot div{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute);margin-bottom:14px}
+.cajon .tot b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink)}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:16px;border-radius:99px;background:#1fa855;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.wa svg{width:18px;height:18px}
+.velo{position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.4s}
+.velo.on{opacity:1;visibility:visible}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;translate:-50% 20px;background:var(--ink);color:#111;padding:12px 20px;border-radius:99px;font-size:13px;opacity:0;transition:.4s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
+.movil-nav{position:fixed;inset:0;z-index:49;background:#08080a;display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;opacity:0;visibility:hidden;transition:.4s}
+.movil-nav.on{opacity:1;visibility:visible}
+.movil-nav button{font-family:var(--serif);font-size:38px;text-align:left;padding:6px 0;color:var(--mute)}
+.movil-nav button.on{color:var(--ink)}
+
+/* ---------- celular ---------- */
 @media (max-width:900px){
-  .slide{grid-template-columns:1fr;min-height:0}
-  .slide .txt{padding:30px 22px;text-align:center;align-items:center}
-  .slide .btn{align-self:center}
-  .slide :is(h1,h2){font-size:40px}
-  .stage{padding:22px 12px 40px}
-  .stage img{height:210px}.stage img:nth-child(odd){height:180px}
-  .stage.fotos{padding:18px 12px 44px}.stage.fotos img{height:320px}
-  .slide.marca{background:#fff}
-  .slide.marca .txt{background:var(--tint)}
-  .stage.poster{padding:10px 0 30px}
-  .slide.marca .stage.poster{overflow:hidden;height:420px}
-  .slide.marca .stage.poster img{position:absolute;top:50%;left:50%;height:520px;width:auto;max-width:none;transform:translate(-50%,-50%)}
-  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cat .lbl b{font-size:23px}
-  .duo{grid-template-columns:minmax(0,1fr)}
-  .trio{grid-template-columns:minmax(0,1fr);gap:34px}
-  .h-sec .thin{font-size:32px}.h-sec .bold{font-size:36px}
+  header{gap:10px}
+  .nav{display:none}
+  .menu{display:grid}
+  .logo{height:19px}
+  .ico{width:38px;height:38px}
+  .filtros{top:66px;gap:8px}
+  .seg button{padding:6px 10px;font-size:10px;letter-spacing:.1em}
+  .flecha{display:none}
+  .contador{display:none}.baja{display:none}
+  .info h1{font-size:clamp(30px,9vw,44px);margin:6px 0 10px}
+  .acciones{margin-top:14px}
+  .btn{padding:12px 16px;font-size:10.5px;letter-spacing:.12em}
+  .det .esc{grid-template-columns:1fr;padding:84px 20px 150px;gap:26px;align-items:start}
+  .det .frasco{grid-column:1;grid-row:2;height:min(34vh,330px);max-width:78vw;margin:0 auto}
+  .det .gira{width:100%;height:auto;display:grid;place-items:center}
+  .det .gira .f{rotate:-6deg;height:min(28vh,280px);max-width:58vw}
+  .det .izq{grid-row:1}.det .der{grid-column:1;grid-row:3}
+  .det .izq p{font-size:14px}
+  .opina{grid-template-columns:1fr;gap:22px;max-width:none}
+  .det .navd{display:none}
+  .det .gig{top:42%}
+  .pie{gap:8px}
+  .tam button{padding:8px 11px}
+  .faq{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .fila .cam{left:62%}
+  .fila .ttop{top:84px}
 }
-@media (max-width:640px){
-  .rail{padding:18px 12px}
-  .tc{padding:0 14px 18px}
-  .tc .hd b{font-size:30px}
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
+<link rel="stylesheet" href="pro.css?v=1796990581">
 </head>
 <body>
+<div class="grano" aria-hidden="true"></div>
+<div class="carga" id="carga"><div><img src="img/logo.svg" alt="Arpeggio"><i></i></div></div>
 
-<main class="wrap">
-  <section class="hero" id="hero" aria-roledescription="carrusel">
-    <div class="track" id="track">
-      <div class="slide marca">
-        <div class="txt">
-          <p class="kick">Perfumería · Santo Domingo</p>
-          <h1>Una nota a la vez, como un arpegio</h1>
-          <p class="sub">Notas de salida, de corazón y de fondo. Más de 380 perfumes inspirados en los grandes, cada uno con su ficha completa.</p>
-          <a class="btn" href="catalogo.html">Ver catálogo</a>
-        </div>
-        <div class="stage poster"><img src="iconos/logo-arpeggio.webp" alt="Arpeggio, perfumería" width="1300" height="994" fetchpriority="high"></div>
-      </div>
-      <div class="slide">
-        <div class="txt">
-          <p class="kick">Nuestro frasco</p>
-          <h2>Tu fragancia, con nuestra firma</h2>
-          <p class="sub">El perfume que escojas, en frasco de 30 ml con la etiqueta de Arpeggio.</p>
-          <a class="btn" href="frascos.html">Ver frascos</a>
-        </div>
-        <div class="stage fotos"><img src="iconos/frascos-arpeggio.jpg?v=8" alt="Dos frascos de perfume Arpeggio de 30 ml, por delante y por detrás" width="972" height="1254"></div>
-      </div>
-      <div class="slide">
-        <div class="txt">
-          <p class="kick">Más de 380 aromas</p>
-          <h2>Gran selección inspirada en los grandes</h2>
-          <p class="sub">Los perfumes que te gustan, con su ficha completa: notas, acordes y lo que opina la gente.</p>
-          <a class="btn" href="catalogo.html">Ver catálogo</a>
-        </div>
-        <div class="stage" data-imgs="E86 EM38 E50 EM77"></div>
-      </div>
-      <div class="slide dark">
-        <div class="txt">
-          <p class="kick">Así de fácil</p>
-          <h2>La fragancia que quieras, agrégala a tu carrito</h2>
-          <p class="sub">Toca <b>Agregar</b> en cada perfume. Al final nos envías un solo mensaje por WhatsApp con todo.</p>
-          <a class="btn" href="#como">Cómo pedir</a>
-        </div>
-        <div class="stage big"><svg class="carro carro-big" viewBox="50 -2 250 214" aria-hidden="true"></svg></div>
-      </div>
-      <div class="slide alt">
-        <div class="txt">
-          <p class="kick">Para él</p>
-          <h2>239 fragancias de hombre</h2>
-          <p class="sub">Diseñador, árabes y nicho. Frescos, amaderados, dulces y orientales.</p>
-          <a class="btn" href="catalogo.html?g=H">Ver hombres</a>
-        </div>
-        <div class="stage" data-imgs="E40 E110 E6 E99"></div>
-      </div>
-      <div class="slide">
-        <div class="txt">
-          <p class="kick">Para ella</p>
-          <h2>143 fragancias de mujer</h2>
-          <p class="sub">Florales, frutales, dulces y ambarados, de las marcas que más se piden.</p>
-          <a class="btn" href="catalogo.html?g=M">Ver mujeres</a>
-        </div>
-        <div class="stage" data-imgs="EM27 EM56 EM91 EM15"></div>
-      </div>
-    </div>
-    <div class="dots" id="dots"></div>
-  </section>
+<header id="cab">
+  <img class="logo" src="img/logo.svg" alt="Arpeggio">
+  <nav class="nav" id="nav"></nav>
+  <div class="acc">
+    <button class="btn test-btn" id="bTest">Encuentra tu aroma</button>
+    <button class="ico" id="bApp" aria-label="Descargar la app" title="Descargar la app" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></button>
+    <button class="ico" id="bSon" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="ico" id="bBusca" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="ico" id="bCarro" aria-label="Tu carrito"><svg class="carro" viewBox="50 -2 250 214" aria-hidden="true"><g transform="translate(350,0) scale(-1,1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M292 5L247 7L196 138" stroke-width="11"/><path d="M58 46H233M60 46L72 130L196 138" stroke-width="11"/><path d="M88 46V132M113 46V133M138 46V135M163 46V136M188 46V137M64 74H222M68 102H211" stroke-width="7"/><path d="M196 138C204 158 224 162 228 182H66" stroke-width="10"/><circle cx="86" cy="198" r="9" stroke-width="6"/><circle cx="212" cy="198" r="9" stroke-width="6"/></g></svg><span class="n" id="nCarro" hidden>0</span></button>
+    <button class="ico menu" id="bMenu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<div class="movil-nav" id="mnav"></div>
 
-  <section class="sec cats" id="categorias">
-    <a class="cat" href="catalogo.html?g=H"><div class="pic" data-imgs="E50 E86 E22"></div><div class="lbl"><i></i><b>Para Él</b><small>239 perfumes</small></div></a>
-    <a class="cat" href="catalogo.html?g=M"><div class="pic" data-imgs="EM12 EM56 EM38"></div><div class="lbl"><i></i><b>Para Ella</b><small>143 perfumes</small></div></a>
-    <a class="cat" href="catalogo.html?s=arabes"><div class="pic" data-imgs="E80 E209 EM91"></div><div class="lbl"><i></i><b>Árabes</b><small id="nArabes"></small></div></a>
-    <a class="cat" href="catalogo.html?s=nicho"><div class="pic" data-imgs="E117 E87 E107"></div><div class="lbl"><i></i><b>Nicho</b><small id="nNicho"></small></div></a>
-  </section>
+<section class="hero" id="inicio">
+  <div class="piso"></div>
+  <div class="filtros">
+    <div class="fila-seg">
+      <div class="seg" id="segG"></div>
+      <div class="seg" id="segS"></div>
+    </div>
+    <div class="fams" id="fams"></div>
+  </div>
+  <div class="halo"></div>
+  <div class="scene" id="scene"></div>
+  <button class="flecha izq" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="flecha der" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="contador" id="cont"><b>01</b><span>/ 382</span><i></i></div>
+  <div class="info" id="info">
+    <button class="marca" id="iMarca" title="Ver todos los de esta marca"></button><h1></h1><div class="tags"></div>
+    <div class="acciones"><button class="btn" id="bVer">Descubrir</button><button class="btn lleno" id="bAdd">Agregar</button></div>
+    <button class="verlista" id="bLista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Ver todos en lista</button>
+  </div>
+  <div class="baja">Baja<i></i></div>
+</section>
 
-  <section class="brands" aria-label="Marcas en las que nos inspiramos">
-    <div class="lab">Inspirados en</div>
-    <div class="franja" id="franjaMarcas"><div class="franja-r marquee notranslate" id="marquee"></div></div>
-    <p class="hint">Desliza para ver todas las marcas</p>
-  </section>
+<section class="frascos" id="frascos">
+  <div class="cab"><small>Tu perfume va en</small><h3>Nuestros frascos</h3></div>
+  <div class="lfr" id="lfr"></div>
+</section>
 
-  <section class="duo">
-    <div class="panel m" id="ella">
-      <div class="band"><div class="h-sec"><div class="thin">Favoritos</div><div class="bold">Para Ella</div></div></div>
-      <div class="rail" data-codes="EM56 EM38 EM77 EM12 EM27 EM15 EM91 EM75"></div>
-      <div class="foot"><div class="rail-dots"></div><a class="btn ghost" href="catalogo.html?g=M">Ver todos los de ella</a></div>
-    </div>
-    <div class="panel h" id="el">
-      <div class="band"><div class="h-sec"><div class="thin">Favoritos</div><div class="bold">Para Él</div></div></div>
-      <div class="rail" data-codes="E110 E50 E86 E40 E6 E22 E99 E87"></div>
-      <div class="foot"><div class="rail-dots"></div><a class="btn ghost" href="catalogo.html?g=H">Ver todos los de él</a></div>
-    </div>
-  </section>
+<section class="ctest" id="encuentra">
+  <small>¿No sabes cuál escoger?</small>
+  <h3>Encuentra tu aroma<br><em>en 30 segundos</em></h3>
+  <p>Cuatro preguntas y te mostramos los tres perfumes que van contigo.</p>
+  <button class="btn lleno" data-test>Empezar el test</button>
+</section>
 
-  <section class="trio" id="como">
-    <div class="tc">
-      <div class="hd"><small>Diseñador, árabes o nicho</small><b>Tu estilo</b></div>
-      <div class="im" data-imgs="E1 E80 E86"><a class="btn" href="catalogo.html">Ver catálogo</a></div>
-    </div>
-    <div class="tc">
-      <div class="hd"><small>Así de fácil</small><b>Agrégalo</b></div>
-      <div class="im" data-imgs="E44 EM15"><button class="btn" data-open-cart>Ver mi carrito</button></div>
-    </div>
-    <div class="tc">
-      <div class="hd"><small>¿No lo ves?</small><b>Pídelo</b></div>
-      <div class="im" data-imgs="EM3 EM67"><a class="btn" id="pideBtn" target="_blank" rel="noopener">Escríbenos</a></div>
-    </div>
-  </section>
-</main>
+<section class="fila" id="fila">
+  <div class="peg">
+    <div class="ttop"><b>Toda la colección</b>Más de 380 aromas en nuestro frasco de 30 ml. Toca cualquier frasco para verlo.</div>
+    <div class="cam"><div class="tren" id="tren"></div></div>
+    <div class="tit"><small>Arpeggio · <span id="filaLbl">Colección</span></small><h3 id="filaTit">382 aromas.<br>Un frasco.</h3></div>
+  </div>
+</section>
 
-<script src="datos.js?v=34"></script>
-<script src="comun.js?v=55"></script>
+
+<section class="catalogo" id="catalogo">
+  <div class="ccab">
+    <div><small>Arpeggio · <span id="catLbl">Colección</span></small><h3>Todos los perfumes</h3></div>
+    <div class="cbus">
+      <label class="cq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="catQ" type="search" placeholder="Busca por nombre o marca" autocomplete="off"></label>
+      <select id="catOrden" aria-label="Ordenar"><option value="pop">Más pedidos primero</option><option value="az">Nombre A–Z</option><option value="marca">Por marca</option></select>
+    </div>
+  </div>
+  <p class="cnum" id="catNum"></p>
+  <div class="cgrid" id="catGrid"></div>
+</section>
+
+<section class="como" id="como">
+  <h3>Cómo<br>pedir</h3>
+  <div class="pasos">
+    <div class="paso"><b>01</b><h5>Elige tus aromas</h5><p>Pasa los frascos, filtra por mujer, hombre, árabes, nicho o diseñador, y toca “Agregar”.</p></div>
+    <div class="paso"><b>02</b><h5>Escoge el tamaño</h5><p>30 ml en nuestro frasco con atomizador, o 10 ml para llevar en el bolsillo.</p></div>
+    <div class="paso"><b>03</b><h5>Envíanos un solo mensaje</h5><p>Abre tu carrito y toca “Enviar por WhatsApp”. Te confirmamos disponibilidad y entrega.</p></div>
+  </div>
+</section>
+
+<section class="resenas" id="resenas" hidden></section>
+
+<section class="entrega" id="entrega"></section>
+
+<section class="faq" id="preguntas">
+  <h3>Preguntas<br>frecuentes</h3>
+  <div>
+    <details open><summary>¿Qué es Arpeggio?</summary><p>Perfumería de inspiración: versiones de las fragancias más buscadas, preparadas en nuestro frasco de vidrio de 30 ml con atomizador.</p></details>
+    <details><summary>¿Cuánto dura en la piel?</summary><p>Depende del aroma y de tu piel. Los dulces, ambarados y árabes suelen durar más que los frescos y cítricos.</p></details>
+    <details><summary>¿Qué diferencia hay entre diseñador, árabes y nicho?</summary><p>Diseñador son las casas de moda (Dior, Versace, Carolina Herrera…). Árabes son casas como Lattafa, Armaf o Afnan, intensas y duraderas. Nicho es perfumería de autor: Creed, Xerjoff, Parfums de Marly, Kilian…</p></details>
+    <details><summary>¿Cómo pido?</summary><p>Agrega los perfumes a tu carrito y envíanos el pedido por WhatsApp en un solo mensaje.</p></details>
+    <details><summary>¿Hacen envíos?</summary><p>Sí. Escríbenos y coordinamos la entrega.</p></details>
+  </div>
+</section>
+
+<section class="pide" id="pide">
+  <div class="pide-txt">
+    <small>Arpeggio · Perfumería</small>
+    <h3>Pide tu perfume</h3>
+    <p><b>Dónde estamos</b>Santo Domingo, República Dominicana</p>
+    <p><b>Pedidos</b>Por WhatsApp al 829-232-4326</p>
+    <p><b>Cómo pedir</b>Agrega a tu carrito los perfumes que quieras y envíanos un solo mensaje.</p>
+    <a class="btn oscuro" href="https://wa.me/18292324326?text=Hola%20Arpeggio" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+  <img class="dibujo" src="img/dibujo-estante.webp" alt="Dibujo de frascos de perfume en un estante" width="1300" height="588" loading="lazy">
+</section>
+
+<footer>
+  <div><img class="logo" src="img/logo.svg" alt="Arpeggio"><p>Pedidos por WhatsApp al 829-232-4326<br>Perfumería · 2026</p></div>
+  <div class="redes" id="redes"></div>
+</footer>
+
+<!-- detalle -->
+<div class="det" id="det" role="dialog" aria-modal="true" aria-label="Detalle del perfume">
+  <button class="cerrar casa" id="dCasa" aria-label="Volver al inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></button>
+  <button class="cerrar" id="dCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="navd a" id="dAnt" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="navd s" id="dSig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="gig" id="dGig"></div>
+  <div class="esc">
+    <div class="izq"><button class="marca" id="dMarca" title="Ver todos los de esta marca"></button><h2 id="dNom"></h2><p id="dDesc"></p><div class="tags" id="dTags"></div><div class="opina" id="dOpina"></div></div>
+    <div class="frasco"><div class="gira" id="dGira"><div class="f" id="dF"><img id="dImg" alt=""><div class="brillo" id="dBrillo"></div></div></div></div>
+    <div class="der"><div class="notas" id="dNotas"></div><div class="acordes" id="dAcordes"></div></div>
+  </div>
+  <div class="pare" id="dPare"></div>
+  <div class="pie">
+    <div class="tam" id="dTam"></div>
+    <button class="btn lleno" id="dAdd">Agregar al carrito</button>
+    <a class="btn" id="dWa" target="_blank" rel="noopener">Pedir ya</a>
+    <button class="btn comp" id="dComp" aria-label="Compartir este perfume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Copiar enlace</span></button>
+  </div>
+</div>
+
+<div class="capa" id="cMarcas"><div class="busca marcas-p">
+  <button class="cerrar" id="mCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <input id="qm" type="search" placeholder="Busca una marca" autocomplete="off">
+  <div id="lm"></div>
+</div></div>
+
+<div class="capa" id="cBusca"><div class="busca">
+  <button class="cerrar" id="bCerrarB" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <input id="q" type="search" placeholder="Busca un perfume o una marca" autocomplete="off">
+  <div id="res"></div>
+</div></div>
+
+<div class="test" id="test" role="dialog" aria-modal="true" aria-label="Encuentra tu aroma">
+  <button class="cerrar" id="tCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="tbarra"><i id="tBarra"></i></div>
+  <div class="tcuerpo" id="tCuerpo"></div>
+</div>
+
+<div class="capa" id="cApp"><div class="appi">
+  <button class="cerrar" id="aCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img src="img/iconos/icono-192.png" alt="" width="84" height="84">
+  <h3>Descarga la app de Arpeggio</h3>
+  <p>Queda en tu pantalla de inicio con su ícono, abre sin la barra del navegador y funciona aunque no tengas internet.</p>
+  <div id="aPasos"></div>
+</div></div>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Tu carrito">
+  <div class="cab"><h3>Tu carrito<small id="cCant"></small></h3><button class="ico" id="cCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lista" id="cLista"></div>
+  <div class="tot" id="cTot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="datos/datos.js?v=1796990581"></script>
+<script src="datos/fichas.js?v=1796990581"></script>
+<script src="datos/frascos.js?v=1796990581"></script>
+<script src="datos/colores.js?v=1796990581"></script>
+<script src="datos/etiquetas.js?v=1796990581"></script>
+<script src="datos/tienda.js?v=1796990581"></script>
+<script src="datos/enlaces.js?v=1796990581"></script>
 <script>
-montarPiezas('');
-$$('svg.carro').forEach(s=>s.innerHTML=CARRO);
-$$('[data-imgs]').forEach(el=>el.insertAdjacentHTML('afterbegin',el.dataset.imgs.split(' ').map(img).join('')));
-const cuenta=s=>PERFUMES.filter(p=>p[6]==s).length+' perfumes';
-$('#nArabes').textContent=cuenta('arabes');$('#nNicho').textContent=cuenta('nicho');
+const HASH0=location.hash;                       // se guarda antes de que la página reescriba la dirección
+/* ===================== ajustes ===================== */
+const WA='18292324326';
+const SITIO='./';                       // página original (para el enlace del pedido)
+const PRECIOS={30:1000,10:500};
+const ARABES=['Lattafa','Armaf','Afnan','Orientica','Al Haramain','Rasasi','Ajmal','French Avenue','Dumont','Jo Milano Paris','Ahli','Ilmin','Beckkan'];
+const NICHO=['Creed','Bond No. 9','Xerjoff','Montale','Parfums de Marly','Kilian','Roja Parfums','Initio','Le Labo','Mancera','Ex Nihilo','Byredo','Maison Francis Kurkdjian','Amouage','Giardini di Toscana','Sospiro','Lorenzo Pazzaglia','Bharara','Kayali','Louis Vuitton','Tom Ford'];
+const UNISEX=new Set(['E87']);
+const SECC={disenador:'Diseñador',arabes:'Árabes',nicho:'Nicho'};
+const REDES=[['Instagram','https://www.instagram.com/arpeggio.perfums/','<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>'],
+ ['TikTok','https://www.tiktok.com/@arpeggio.perfums','<path fill="currentColor" d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6l.8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.4-1.6z"/>'],
+ ['WhatsApp','https://wa.me/'+WA,'<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>']];
+const WAICON='<svg viewBox="0 0 24 24">'+REDES[2][2]+'</svg>';
 
-/* Banner rotativo */
-(()=>{
-  const track=$('#track'),n=track.children.length,dots=$('#dots');let i=0,timer;
-  dots.innerHTML=[...Array(n)].map((_,k)=>`<button aria-label="Banner ${k+1}"></button>`).join('');
-  const go=k=>{i=(k+n)%n;track.style.transform=`translateX(-${i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==i));clearInterval(timer);timer=setInterval(()=>go(i+1),6000)};
-  [...dots.children].forEach((d,k)=>d.onclick=()=>go(k));
-  let x0=null;const h=$('#hero');
-  h.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-  h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
-  go(0);
-})();
+/* ===================== datos ===================== */
+const $=id=>document.getElementById(id), root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const rd=n=>'RD$'+n.toLocaleString('en-US');
+const seccionDe=m=>ARABES.includes(m)?'arabes':NICHO.includes(m)?'nicho':'disenador';
+const TODOS=PERFUMES.filter(p=>p[5]).map(p=>({c:p[0],n:p[1],m:p[2],g:p[3],f:p[4],s:seccionDe(p[2]),u:UNISEX.has(p[0])}));
+const BY=Object.fromEntries(TODOS.map(p=>[p.c,p]));
+const VF=typeof VFOTOS=='string'?'?v='+VFOTOS:'';
+const foto=c=>`img/p/${c}.webp${VF}`;
+const etis=c=>(typeof ETIQUETAS!='undefined'&&ETIQUETAS[c])||[];
+const etiHTML=c=>etis(c).map(e=>`<span class="tag eti" data-e="${esc(e)}">${esc(e)}</span>`).join('');
+const colorDe=c=>(typeof COLORES!='undefined'&&COLORES[c])||['#7a5b3a','#1a120a'];
+const genNom=p=>p.u?'Unisex':p.g=='H'?'Hombre':'Mujer';
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
-/* Marcas */
-(()=>{
-  const marcas=['Chanel','Dior','Creed','Carolina Herrera','Paco Rabanne','Versace','Tom Ford','Giorgio Armani','Lattafa','Parfums de Marly','Jean Paul Gaultier','Yves Saint Laurent','Dolce & Gabbana','Xerjoff','Valentino','Bond No. 9'];
-  // Cada marca lleva al catálogo con solo los perfumes inspirados en ella.
-  const s=marcas.map(m=>`<a class="m-${estiloMarca(m)}" href="${cat({m})}">${esc(m)}</a>`).join('');$('#marquee').innerHTML=s+s;
-  // Se mueve sola, pero también se puede deslizar con el dedo, arrastrar o usar las flechas.
-  franja($('#franjaMarcas'),{auto:true});
-})();
+/* ===================== filtros ===================== */
+let F={g:'',s:'',f:'',m:''}, L=TODOS, act=0;
+const esGen=(p,g)=>!g||p.g==g||p.u;
+const NAVS=[['Mujeres',{g:'M',s:'',f:''}],['Hombres',{g:'H',s:'',f:''}],['Árabes',{g:'',s:'arabes',f:''}],['Nicho',{g:'',s:'nicho',f:''}],['Diseñador',{g:'',s:'disenador',f:''}],['Catálogo','#catalogo'],['Frascos','#frascos'],['Cómo pedir','#como']];
+function aplica(keep){
+  L=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.f||p.f==F.f)&&(!F.m||p.m==F.m));
+  const k=keep?L.findIndex(p=>p.c==keep):-1;
+  act=k>=0?k:0;
+  pintaFiltros(); construye(true); ir(act,true); fila(); guardaURL();
+}
+function pintaFiltros(){
+  const G=[['','Todos'],['M','Mujer'],['H','Hombre']], S=[['','Todo'],['disenador','Diseñador'],['arabes','Árabes'],['nicho','Nicho']];
+  $('segG').innerHTML=G.map(([v,t])=>`<button data-g="${v}" class="${F.g==v?'on':''}">${t}</button>`).join('');
+  $('segS').innerHTML=S.map(([v,t])=>`<button data-s="${v}" class="${F.s==v?'on':''}">${t}</button>`).join('');
+  const base=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.m||p.m==F.m)), cuenta={};
+  base.forEach(p=>cuenta[p.f]=(cuenta[p.f]||0)+1);
+  $('fams').innerHTML=(F.m?`<button data-quita-m class="on marca-on">${esc(F.m)} ✕</button>`:`<button data-marcas class="bmarcas">Marcas ▾</button>`)+`<button data-f="" class="${!F.f?'on':''}">Todas<small>${base.length}</small></button>`+
+    Object.keys(cuenta).sort().map(f=>`<button data-f="${esc(f)}" class="${F.f==f?'on':''}">${esc(f)}<small>${cuenta[f]}</small></button>`).join('');
+  const html=NAVS.map(([t,v],i)=>{const on=typeof v=='object'&&v.g==F.g&&v.s==F.s&&!F.m;return `<button data-nav="${i}" class="${on?'on':''}">${t}</button>`}).join('');
+  $('nav').innerHTML=html; $('mnav').innerHTML=html;
+}
+[$('nav'),$('mnav')].forEach(n=>n.onclick=e=>{const b=e.target.closest('[data-nav]');if(!b)return;const v=NAVS[b.dataset.nav][1];$('mnav').classList.remove('on');
+  if(v=='marcas'){marcas(true);return}
+  if(typeof v=='string'){document.querySelector(v).scrollIntoView({behavior:'smooth'});return}
+  F={...v,m:''};aplica();scrollTo({top:0,behavior:'smooth'})});
+$('segG').onclick=e=>{const b=e.target.closest('button');if(b){F.g=b.dataset.g;F.f='';F.m='';aplica(L[act]&&L[act].c)}};
+$('segS').onclick=e=>{const b=e.target.closest('button');if(b){F.s=b.dataset.s;F.f='';F.m='';aplica(L[act]&&L[act].c)}};
+$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-marcas')){marcas(true);return}if(b.hasAttribute('data-quita-m')){F.m='';aplica();return}F.f=b.dataset.f;aplica(L[act]&&L[act].c);
+  const nb=$('fams').querySelector('.on'); nb&&nb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 
-/* Favoritos */
-$$('.rail').forEach(r=>{
-  r.innerHTML=r.dataset.codes.split(' ').map(card).join('');
-  const dots=r.nextElementSibling.querySelector('.rail-dots');
-  const draw=()=>{const n=Math.max(1,Math.round(r.scrollWidth/r.clientWidth)),k=Math.round(r.scrollLeft/r.clientWidth);
-    dots.innerHTML=[...Array(n)].map((_,j)=>`<button class="${j==k?'on':''}" aria-label="Página ${j+1}"></button>`).join('');
-    [...dots.children].forEach((d,j)=>d.onclick=()=>r.scrollTo({left:j*r.clientWidth,behavior:'smooth'}))};
-  r.addEventListener('scroll',()=>{clearTimeout(r._t);r._t=setTimeout(draw,80)});addEventListener('resize',draw);draw();
+/* ===================== carrusel 3D ===================== */
+const scene=$('scene'), VIS=6, pool=new Map();
+let auto, drag=null;
+const medidas=()=>{const w=innerWidth,h=innerHeight,m=w<900;
+  const bh=Math.min(m?h*.3:h*.36, m?260:330);
+  return {m,bh,bw:bh*.62,paso:m?w*.33:Math.min(w*.115,215)}};
+function construye(nuevo){
+  if(nuevo){pool.forEach(el=>el.remove());pool.clear()}
+  const M=medidas(); scene.style.setProperty('--bh',M.bh+'px');scene.style.setProperty('--bw',M.bw+'px');
+  document.querySelector('.halo').style.setProperty('--bh',M.bh+'px');
+  scene.querySelector('.vacio')?.remove();
+  if(!L.length) scene.insertAdjacentHTML('beforeend','<div class="vacio">No hay perfumes con ese filtro.</div>');
+}
+function nodo(i,entrada){
+  let el=pool.get(i); if(el) return el;
+  const p=L[i]; el=document.createElement('div'); el.className='b'+(entrada?' entra':'');
+  el.style.setProperty('--d',(-(i*.53)%5)+'s'); el.style.setProperty('--e',entrada||'0s');
+  el.innerHTML=`<div class="f"><img src="${foto(p.c)}" alt="${esc(p.n)}, ${esc(p.m)}" decoding="async" draggable="false"><div class="brillo" style="--m:url('${foto(p.c)}')"></div></div>${(e=>e&&e!='Listo para entregar'?`<span class="chapa" data-e="${esc(e)}">${esc(e)}</span>`:'')(etis(p.c)[0])}`;
+  el.onclick=()=>{ if(drag&&drag.movio) return; if(i===act) abrir(el); else { ir(i); setTimeout(()=>abrir(pool.get(i)),420) } };
+  el.style.transition='none'; scene.appendChild(el); pool.set(i,el); el._nuevo=true; return el;
+}
+function pinta(frac=0,entrada=false){
+  const N=L.length; if(!N) return; const M=medidas(), quiero=new Map();
+  if(N>2*VIS+2){ for(let k=-VIS-1;k<=VIS+1;k++) quiero.set(((act+k)%N+N)%N,k-frac) }
+  else { for(let i=0;i<N;i++){ let d=i-act-frac; d=((d%N)+N*1.5)%N-N/2; quiero.set(i,d) } }
+  pool.forEach((el,i)=>{ if(!quiero.has(i)){ el.remove(); pool.delete(i) } });
+  quiero.forEach((d,i)=>{
+    const el=nodo(i,entrada?(.35+Math.abs(d)*.12)+'s':''), a=Math.abs(d);
+    const x=d*M.paso*(1+a*.06)+(a<1?0:Math.sign(d)*M.paso*.18), z=-a*a*48-a*130, y=-a*M.bh*.05+a*a*M.bh*.012-(a<1?(1-a)*M.bh*.06:0);
+    const ry=-d*15, rz=a<.5?-7*(1-a*2):0, s=a<1?1.42-.42*a:1;
+    el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`;
+    el.style.zIndex=100-Math.round(a*10);
+    el.style.filter=`brightness(${Math.max(.3,1-a*.15)}) saturate(${Math.max(.6,1-a*.07)})`;
+    el.style.opacity=a>VIS-.5?Math.max(0,VIS+.5-a):1;
+    el.classList.toggle('centro',a<.5);
+    if(el._nuevo){ el._nuevo=false; el.getBoundingClientRect(); el.style.transition='' }
+  });
+}
+function tema(c){ const [a,b]=colorDe(c); root.style.setProperty('--c',a); root.style.setProperty('--c2',b); }
+function ir(i,entrada){
+  const N=L.length; const inf=$('info');
+  if(!N){ inf.classList.add('cambia'); return }
+  act=((i%N)+N)%N; const p=L[act]; tema(p.c); pinta(0,entrada);
+  inf.classList.add('cambia');
+  clearTimeout(inf._t); inf._t=setTimeout(()=>{
+    inf.querySelector('.marca').textContent=p.m; inf.querySelector('h1').textContent=p.n;
+    inf.querySelector('.tags').innerHTML=etiHTML(p.c)+[genNom(p),SECC[p.s],p.f].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+    pintaAdd(); inf.classList.remove('cambia');
+  },260);
+  const c=$('cont'); c.querySelector('b').textContent=String(act+1).padStart(2,'0'); c.querySelector('span').textContent='/ '+N;
+  c.style.setProperty('--p',((act+1)/N*100)+'%');
+  [1,2,-1].forEach(k=>{const q=L[((act+k)%N+N)%N]; if(q) new Image().src=foto(q.c)});
+  reinicia(); guardaURL($('det').classList.contains('abierto'));
+}
+function reinicia(){ clearInterval(auto); auto=setInterval(()=>{ if(!$('det').classList.contains('abierto')&&!document.hidden&&scrollY<innerHeight*.5&&!drag&&!$('cajon').classList.contains('on')&&!$('cBusca').classList.contains('on')&&!$('cMarcas').classList.contains('on')&&Date.now()-toque>12000) ir(act+1) },4200) }
+let toque=0; ['pointerdown','touchstart','wheel'].forEach(t=>addEventListener(t,()=>toque=Date.now(),{passive:true,capture:true}));
+$('ant').onclick=()=>ir(act-1); $('sig').onclick=()=>ir(act+1);
+
+const hero=$('inicio');
+hero.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.fams,.seg'))return; drag={x:e.clientX,movio:false}; pool.forEach(b=>b.style.transition='none') });
+addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-drag.x; if(Math.abs(dx)>12) drag.movio=true; if(drag.movio) pinta(-dx/medidas().paso) });
+const suelta=e=>{ if(!drag)return; const dx=e.clientX-drag.x; pool.forEach(b=>b.style.transition=''); const n=Math.round(-dx/medidas().paso); if(drag.movio) ir(act+n); else pinta(); setTimeout(()=>drag=null,0) };
+addEventListener('pointerup',suelta); addEventListener('pointercancel',suelta);
+hero.style.touchAction='pan-y';
+let rueda=0; hero.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>12){ e.preventDefault(); if(Date.now()-rueda>420){ ir(act+(e.deltaX>0?1:-1)); rueda=Date.now() } } },{passive:false});
+addEventListener('resize',()=>{ construye(); pinta(); mueveFila() });
+
+/* ===================== carrito ===================== */
+let cart=[],cant={},tam={},frascoSel=null;
+try{cart=JSON.parse(localStorage.getItem('ac_concho')||'[]').filter(c=>BY[c]);cant=JSON.parse(localStorage.getItem('ac_cant')||'{}');tam=JSON.parse(localStorage.getItem('ac_tam')||'{}');frascoSel=JSON.parse(localStorage.getItem('ac_frasco')||'null')}catch(e){}
+const uds=c=>cant[c]||1, mlDe=c=>tam[c]||30, sub=c=>PRECIOS[mlDe(c)]*uds(c);
+const guardar=()=>{try{localStorage.setItem('ac_concho',JSON.stringify(cart));localStorage.setItem('ac_cant',JSON.stringify(cant));localStorage.setItem('ac_tam',JSON.stringify(tam));frascoSel?localStorage.setItem('ac_frasco',JSON.stringify(frascoSel)):localStorage.removeItem('ac_frasco')}catch(e){}};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1900)}
+function alterna(c){
+  if(cart.includes(c)){cart=cart.filter(x=>x!=c);delete cant[c];toast('Lo quitaste del carrito')}
+  else{cart.push(c);toast(`${BY[c].n} está en tu carrito`)}
+  guardar();pintaCarro();
+}
+function pintaAdd(){
+  const p=L[act]; if(!p) return; const on=cart.includes(p.c);
+  $('bAdd').textContent=on?'✓ En tu carrito':'Agregar · '+rd(PRECIOS[mlDe(p.c)]); $('bAdd').classList.toggle('on',on);
+}
+$('bAdd').onclick=()=>{const p=L[act];if(p)alterna(p.c)};
+$('bVer').onclick=()=>abrir(pool.get(act));
+const linkPedido=()=>new URL(SITIO+'pedido.html?p='+cart.map(c=>`${c}.${mlDe(c)}.${uds(c)}`).join('_')+(frascoSel?'&f='+frascoSel.n:''),location.href).href;
+function pintaCarro(){
+  const u=cart.reduce((t,c)=>t+uds(c),0), n=$('nCarro'); n.hidden=!u; n.textContent=u;
+  $('cCant').textContent=u?`${u} perfume${u==1?'':'s'}`:'';
+  $('cLista').innerHTML=(cart.length?cart.map(c=>{const p=BY[c];return `<div class="ci"><img src="${foto(c)}" alt="Ver ${esc(p.n)}" data-ver="${c}" role="button" tabindex="0"><div><b data-ver="${c}" role="button" tabindex="0">${esc(p.n)} <i>Ver ›</i></b><span>${esc(p.m)}</span>
+    <div class="ctl"><button data-t="${c}" data-ml="30" class="${mlDe(c)==30?'on':''}">30 ml</button><button data-t="${c}" data-ml="10" class="${mlDe(c)==10?'on':''}">10 ml</button>
+    <button data-q="${c}" data-d="-1" aria-label="Uno menos">−</button><span>${uds(c)}</span><button data-q="${c}" data-d="1" aria-label="Uno más">+</button></div></div>
+    <div class="pr">${rd(sub(c))}<button data-rm="${c}">Quitar</button></div></div>`}).join('')
+    :'<p class="vac">Tu carrito está vacío. Pasa los frascos y toca <b>Agregar</b> en los que te gusten.</p>')
+    +(frascoSel&&FRASCO_INFO[frascoSel.n]?`<div class="ci"><img src="img/f/${frascoSel.n}.webp${VF}" alt=""><div><b>${esc(FRASCO_INFO[frascoSel.n].nombre)}</b><span>Tu frasco · ${frascoSel.ml} ml</span></div><div class="pr"><button data-rmf>Quitar</button></div></div>`:'');
+  const total=cart.reduce((t,c)=>t+sub(c),0);
+  const msg=`Hola, quiero pedir estos perfumes de Arpeggio:\n${cart.map((c,k)=>`${k+1}. ${c} – ${BY[c].n} (${BY[c].m}) · ${mlDe(c)} ml${uds(c)>1?` ×${uds(c)}`:''} – ${rd(sub(c))}`).join('\n')}${frascoSel?`\nFrasco: ${frascoSel.n} (${frascoSel.ml} ml)`:''}\nTotal: ${rd(total)}\n¿Están disponibles?\n\nVer el pedido: ${linkPedido()}`;
+  $('cTot').innerHTML=cart.length?`<div><span>Total · incluye impuestos</span><b>${rd(total)}</b></div><a class="wa" href="${waLink(msg)}" target="_blank" rel="noopener">${WAICON} Enviar por WhatsApp</a>`:'';
+  pintaAdd(); if($('det').classList.contains('abierto')) pintaDet(); pintaFrascos();
+}
+$('cLista').onclick=e=>{const v=e.target.closest('[data-ver]');if(v){cajon(false);if($('det').classList.contains('abierto'))cerrar();irA(v.dataset.ver,true);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){const c=b.dataset.t;b.dataset.ml=='30'?delete tam[c]:tam[c]=+b.dataset.ml}
+  else if(b.dataset.q){const c=b.dataset.q,n=uds(c)+(+b.dataset.d);if(n<1){alterna(c);return}n==1?delete cant[c]:cant[c]=n}
+  else if(b.dataset.rm){alterna(b.dataset.rm);return}
+  else if('rmf' in b.dataset){frascoSel=null}
+  guardar();pintaCarro()};
+const cajon=on=>{$('cajon').classList.toggle('on',on);$('velo').classList.toggle('on',on)};
+$('bCarro').onclick=()=>cajon(true); $('cCerrar').onclick=()=>cajon(false); $('velo').onclick=()=>cajon(false);
+
+/* ===================== detalle ===================== */
+function pintaDet(){
+  const p=L[act]; if(!p) return; const on=cart.includes(p.c);
+  $('dAdd').textContent=on?'✓ En tu carrito':'Agregar al carrito'; $('dAdd').classList.toggle('on',on);
+  $('dTam').innerHTML=[30,10].map(ml=>`<button data-ml="${ml}" class="${mlDe(p.c)==ml?'on':''}">${ml} ml<small>${rd(PRECIOS[ml])}</small></button>`).join('');
+  $('dWa').href=waLink(`Hola Arpeggio, quiero el ${p.n} (${p.m}) de ${mlDe(p.c)} ml – ${rd(PRECIOS[mlDe(p.c)])}. ¿Está disponible?`);
+}
+/* qué opina la gente y cuándo usarlo (opiniones de referencia de la fragancia original) */
+function opina(fi){
+  let h='';
+  if(fi.rating&&fi.rating.length){
+    const tot=fi.rating.reduce((a,r)=>a+r[1],0)||1, pc=v=>Math.round(v*100/tot);
+    const gusta=pc(fi.rating[0][1]+fi.rating[1][1]);
+    h+=`<div><h4>Qué opina la gente</h4><div class="pct">${gusta}%<small>le gusta</small></div>
+      <div class="tira">${fi.rating.map(([n,v,c])=>`<i data-w="${pc(v)}" style="background:${c}" title="${esc(n)} ${pc(v)}%"></i>`).join('')}</div>
+      <div class="ley">Le encanta al ${pc(fi.rating[0][1])}% · No gusta al ${pc(fi.rating[3][1]+fi.rating[4][1])}%</div></div>`;
+  }
+  if(fi.when&&fi.when.length){
+    const est=fi.when.slice(0,4), mo=fi.when.slice(4), mx=Math.max(...fi.when.map(w=>w[1]))||1;
+    const topE=[...est].sort((a,b)=>b[1]-a[1]), topM=[...mo].sort((a,b)=>b[1]-a[1])[0];
+    const marca=new Set([topE[0][0]].concat(topE[1][1]>=topE[0][1]*.8?[topE[1][0]]:[]).concat(topM?[topM[0]]:[]));
+    const ideal=[...marca].filter(n=>!mo.some(m=>m[0]==n)).map(n=>n.toLowerCase());
+    const cuando=topM?(topM[0]=='Día'?'de día':'de noche'):'';
+    h+=`<div><h4>Cuándo usarlo</h4><div class="cols">${fi.when.map(([n,v,c])=>`<div class="${marca.has(n)?'top':''}"><i data-h="1" data-w="${Math.max(8,Math.round(v*100/mx))}" style="background:${c}"></i><span>${esc(n)}</span></div>`).join('')}</div>
+      <div class="ideal">Ideal en ${ideal.join(' y ')}${cuando?', '+cuando:''}</div></div>`;
+  }
+  return h;
+}
+function llena(){
+  const p=L[act], fi=(typeof FICHAS!='undefined'&&FICHAS[p.c])||{}, ac=(typeof ACORDES!='undefined'&&ACORDES[p.c])||[];
+  $('dGig').textContent=p.n.length>14?p.n.split(' ').slice(0,2).join(' '):p.n;
+  const di=$('dImg'); di.style.opacity=0;
+  di.onload=()=>{ $('dF').style.setProperty('--ar',di.naturalWidth/di.naturalHeight); di.style.opacity=1 };
+  di.src=foto(p.c); if(di.complete&&di.naturalWidth) di.onload(); $('dImg').alt=`${p.n}, ${p.m}`; $('dBrillo').style.setProperty('--m',`url('${foto(p.c)}')`);
+  $('dMarca').textContent=p.m; $('dNom').textContent=p.n; $('dDesc').textContent=fi.desc||'';
+  $('dTags').innerHTML=etiHTML(p.c)+[genNom(p),SECC[p.s],p.f].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  const no=fi.notes||{}, nombres={salida:'Salida',corazon:'Corazón',fondo:'Fondo',todas:'Notas'};
+  $('dNotas').innerHTML=Object.keys(nombres).filter(k=>no[k]).map(k=>`<div><b>${nombres[k]}</b><span>${esc(no[k])}</span></div>`).join('');
+  $('dAcordes').innerHTML=ac.length?'<h4>Acordes principales</h4>'+ac.slice(0,6).map(([n,v,col])=>`<div data-w="${v}" style="background:${col}">${esc(n)}</div>`).join(''):'';
+  setTimeout(()=>document.querySelectorAll('#dAcordes div').forEach(d=>d.style.width=Math.max(18,d.dataset.w)+'%'),750);
+  $('dOpina').innerHTML=opina(fi);
+  setTimeout(()=>document.querySelectorAll('#dOpina [data-w]').forEach(d=>d.style[d.dataset.h?'height':'width']=d.dataset.w+'%'),800);
+  pintaDet();
+}
+function abrir(el){
+  if(!L[act]) return;
+  const r=(el||pool.get(act))?.getBoundingClientRect(), d=$('det');
+  if(r){d.style.setProperty('--ox',(r.left+r.width/2)+'px');d.style.setProperty('--oy',(r.top+r.height/2)+'px')}
+  llena(); d.scrollTop=0; d.classList.add('abierto'); document.body.style.overflow='hidden'; guardaURL(true);
+}
+function cerrar(){ $('det').classList.remove('abierto'); document.body.style.overflow=''; guardaURL() }
+function detSalta(k){
+  const d=$('det'); d.classList.remove('abierto');
+  setTimeout(()=>{ ir(act+k); d.style.setProperty('--ox','50%'); d.style.setProperty('--oy','55%'); llena(); d.scrollTop=0; d.classList.add('abierto'); guardaURL(true) },600);
+}
+$('dCerrar').onclick=cerrar; $('dAnt').onclick=()=>detSalta(-1); $('dSig').onclick=()=>detSalta(1);
+$('dAdd').onclick=()=>alterna(L[act].c);
+$('dTam').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=L[act].c;b.dataset.ml=='30'?delete tam[c]:tam[c]=+b.dataset.ml;guardar();pintaCarro()};
+$('det').addEventListener('pointermove',e=>{ if(e.pointerType!='mouse')return; const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5; $('dGira').style.transform=`rotateY(${x*22}deg) rotateX(${-y*14}deg)` });
+let tx=null; $('det').addEventListener('touchstart',e=>tx=[e.touches[0].clientX,e.touches[0].clientY],{passive:true});
+$('det').addEventListener('touchend',e=>{ if(!tx)return; const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1]; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6) detSalta(dx<0?1:-1); tx=null });
+
+/* ===================== buscador ===================== */
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function busca(){
+  const raw=$('q').value.trim(), q=norm(raw);
+  if(!q){ $('res').innerHTML=''; return }
+  const r=TODOS.filter(p=>norm(p.n+' '+p.m+' '+p.c).includes(q)).slice(0,48);
+  $('res').innerHTML=r.length?`<div class="res">${r.map(p=>`<button data-c="${p.c}"><img src="${foto(p.c)}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${esc(p.m)}</span></button>`).join('')}</div>`
+    :`<p class="nada">No lo encontramos. <a href="${waLink('Hola Arpeggio, ¿tienen '+raw+'?')}" target="_blank" rel="noopener">Pídelo por WhatsApp</a></p>`;
+}
+$('q').oninput=busca;
+function pintaMarcas(){
+  const q=norm($('qm').value.trim()), cnt={};
+  TODOS.forEach(p=>{cnt[p.m]=cnt[p.m]||{n:0,s:p.s,c:p.c};cnt[p.m].n++});
+  const grupos=[['disenador','Diseñador'],['arabes','Árabes'],['nicho','Nicho']].map(([k,t])=>{
+    const ms=Object.keys(cnt).filter(m=>cnt[m].s==k&&(!q||norm(m).includes(q))).sort((a,b)=>a.localeCompare(b,'es'));
+    return ms.length?`<h4>${t}<small>${ms.length} marcas</small></h4><div class="lmar">${ms.map(m=>`<button data-m="${esc(m)}"><img src="${foto(cnt[m].c)}" alt="" loading="lazy"><b>${esc(m)}</b><span>${cnt[m].n} perfume${cnt[m].n==1?'':'s'}</span></button>`).join('')}</div>`:''}).join('');
+  $('lm').innerHTML=grupos||'<p class="nada">No encontramos esa marca.</p>';
+}
+function marcas(on){ $('cMarcas').classList.toggle('on',on); $('mnav').classList.remove('on'); if(on){ $('qm').value=''; pintaMarcas(); $('lm').scrollTop=0 } }
+function verMarca(m){ marcas(false); cerrar(); F={g:'',s:'',f:'',m}; aplica(); scrollTo({top:0,behavior:'smooth'}) }
+$('qm').oninput=pintaMarcas; $('mCerrar').onclick=()=>marcas(false);
+$('lm').onclick=e=>{const b=e.target.closest('[data-m]');if(b)verMarca(b.dataset.m)};
+$('iMarca').onclick=()=>{const p=L[act];if(p)verMarca(p.m)};
+$('dMarca').onclick=()=>{const p=L[act];if(p)verMarca(p.m)};
+const capa=on=>{$('cBusca').classList.toggle('on',on);if(on)setTimeout(()=>$('q').focus(),80)};
+$('bBusca').onclick=()=>capa(true); $('bCerrarB').onclick=()=>capa(false);
+$('res').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;capa(false);irA(b.dataset.c,true)};
+function irA(c,abre){
+  if(!L.some(p=>p.c==c)) F={g:'',s:'',f:'',m:''};
+  aplica(c); scrollTo({top:0}); if(abre) setTimeout(()=>abrir(),650);
+}
+
+/* ===================== fila diagonal ===================== */
+const tren=$('tren'), filaSec=$('fila');
+function fila(){
+  const lista=L.slice(act).concat(L.slice(0,act)).slice(0,22);
+  const clave=lista.map(p=>p.c).join();
+  if(tren._clave!==clave){
+    tren._clave=clave;
+    tren.innerHTML=lista.map(p=>`<img src="${foto(p.c)}" alt="${esc(p.n)}" data-c="${p.c}" loading="lazy" draggable="false">`).join('');
+  }
+  const nom=F.m||F.f||(F.s?SECC[F.s]:F.g=='M'?'Mujeres':F.g=='H'?'Hombres':'Colección');
+  $('filaLbl').textContent=nom; $('filaTit').innerHTML=`${L.length} aroma${L.length==1?'':'s'}.<br>Un frasco.`;
+  mueveFila();
+}
+function mueveFila(){
+  const r=filaSec.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))), m=innerWidth<900, sep=m?95:165, n=tren.children.length;
+  [...tren.children].forEach((im,i)=>{
+    const k=i-t*Math.max(1,n-4)-6;
+    im.style.transform=`translate3d(${k*sep*.75}px,0,${k*sep*.85}px) translateX(-50%) rotateY(-18deg)`;
+    im.style.zIndex=Math.round(300+k*10);
+    im.style.filter=`brightness(${1-Math.min(.6,Math.abs(k+1)*.055)})`;
+  });
+  tren.style.transform=`rotateY(${-6+t*10}deg)`;
+}
+tren.onclick=e=>{const im=e.target.closest('[data-c]');if(im)irA(im.dataset.c,true)};
+let filaPend=false;
+addEventListener('scroll',()=>{ $('cab').classList.toggle('fondo',scrollY>40); if(!filaPend){filaPend=true;requestAnimationFrame(()=>{filaPend=false;mueveFila()})} },{passive:true});
+
+/* ===================== frascos ===================== */
+function pintaFrascos(){
+  $('lfr').innerHTML=FRASCOS.map(([n,ml])=>{const fi=FRASCO_INFO[n]||{nombre:'Frasco '+n,fotos:[],datos:[]};const atras=fi.fotos&&fi.fotos[1];
+    const on=frascoSel&&frascoSel.n==n;
+    const med=Object.entries(fi.medidas||{}).filter(([k,v])=>v).map(([k,v])=>[k=='diametro'?'Diámetro':k[0].toUpperCase()+k.slice(1),v]);
+    return `<div class="fr"><div class="esc3d"><div class="flota"><div class="giro" data-giro><img src="img/f/${n}.webp${VF}" alt="${esc(fi.nombre)}"><i class="luz" style="--m:url(img/f/${n}.webp${VF})"></i>${atras?`<img class="atras" src="img/f/${n}-atras.webp${VF}" alt="">`:''}</div></div></div><div class="sombra"></div>
+      <h4>${esc(fi.nombre)}</h4><p>${esc(fi.desc||'')}</p>
+      <dl>${(fi.datos||[]).concat(med).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <button class="btn ${on?'on':''}" data-fr="${n}" data-ml="${ml}">${on?'✓ Tu frasco':'Elegir este frasco'}</button></div>`}).join('');
+  if(typeof animaFrascos=='function')animaFrascos();
+}
+/* frasco en 3D: de frente, se mece un poco, sigue al ratón y se puede girar arrastrando; al soltar vuelve al frente */
+var FR3D=FR3D||new Map();
+function animaFrascos(){
+  document.querySelectorAll('[data-giro]').forEach(g=>{
+    if(!FR3D)FR3D=new Map(); if(FR3D.has(g))return;
+    const st={ry:0,rx:0,tRy:0,tRx:0,drag:null,mx:0,my:0,dentro:false};FR3D.set(g,st);
+    const caja=g.closest('.esc3d');
+    caja.addEventListener('pointerdown',e=>{st.drag={x:e.clientX,ry:st.ry};caja.setPointerCapture(e.pointerId)});
+    caja.addEventListener('pointermove',e=>{const r=caja.getBoundingClientRect();st.mx=(e.clientX-r.left)/r.width-.5;st.my=(e.clientY-r.top)/r.height-.5;st.dentro=true;
+      if(st.drag)st.tRy=st.drag.ry+(e.clientX-st.drag.x)*.6});
+    const suelta=()=>{if(!st.drag)return;st.drag=null;st.tRy=Math.round(st.tRy/360)*360};
+    caja.addEventListener('pointerup',suelta);caja.addEventListener('pointercancel',suelta);
+    caja.addEventListener('pointerleave',()=>{st.dentro=false});
+  });
+}
+(function bucle(t){
+  FR3D.forEach((st,g)=>{
+    if(!g.isConnected){FR3D.delete(g);return}
+    const base=st.drag?st.tRy:st.tRy+(st.dentro?st.mx*36:Math.sin(t/1700)*16);
+    const rx=st.dentro?-st.my*16:Math.sin(t/2300)*3;
+    st.ry+=(base-st.ry)*.08;st.rx+=(rx-st.rx)*.08;
+    g.style.transform=`rotateY(${st.ry.toFixed(2)}deg) rotateX(${st.rx.toFixed(2)}deg)`;
+    g.style.setProperty('--lx',(50-((st.ry%360+540)%360-180)*1.2).toFixed(1)+'%');
+  });
+  requestAnimationFrame(bucle);
+})(0);
+$('lfr').onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;const n=+b.dataset.fr;
+  if(frascoSel&&frascoSel.n==n){frascoSel=null;toast('Quitaste el frasco')}else{frascoSel={n,ml:+b.dataset.ml};toast('Elegiste: '+FRASCO_INFO[n].nombre)}
+  guardar();pintaCarro()};
+
+/* ===================== varios ===================== */
+$('redes').innerHTML=REDES.map(([n,h,ic])=>`<a class="ico" href="${h}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${ic}</svg></a>`).join('');
+$('bMenu').onclick=()=>$('mnav').classList.toggle('on');
+addEventListener('keydown',e=>{
+  if(e.target.tagName=='INPUT'){ if(e.key=='Escape') capa(false); return }
+  const ab=$('det').classList.contains('abierto');
+  if(e.key=='ArrowRight') ab?detSalta(1):ir(act+1);
+  if(e.key=='ArrowLeft') ab?detSalta(-1):ir(act-1);
+  if(e.key=='Enter'&&!ab&&scrollY<innerHeight*.5) abrir();
+  if(e.key=='Escape'){ marcas(false); cerrar(); cajon(false); capa(false); $('mnav').classList.remove('on') }
+  if(e.key=='/'){ e.preventDefault(); capa(true) }
 });
-$('#pideBtn').href=waLink('Hola Arpeggio, busco un perfume que no vi en el catálogo: ');
-pintarConcho();
+function guardaURL(det){
+  const q=new URLSearchParams(); if(F.g)q.set('g',F.g); if(F.s)q.set('s',F.s); if(F.f)q.set('f',F.f); if(F.m)q.set('m',F.m); if(L[act])q.set('c',L[act].c); if(det)q.set('ver','1');
+  try{history.replaceState(null,'','?'+q)}catch(e){}
+}
+(function inicio(){
+  const q=new URLSearchParams(location.search);
+  F={g:q.get('g')||'',s:q.get('s')||'',f:q.get('f')||'',m:q.get('m')||''};
+  aplica(q.get('c')||undefined); pintaCarro();
+  if(q.get('ver')) setTimeout(()=>abrir(),900);
+  const t0=Date.now(), MIN=1600;                     // la entrada se ve al menos 1.6 s
+  const fin=()=>setTimeout(()=>{ if($('carga').classList.contains('fuera'))return; $('carga').classList.add('fuera'); ir(act,true) },Math.max(0,MIN-(Date.now()-t0)));
+  const im=pool.get(act)?.querySelector('img'); if(im&&!im.complete){ im.onload=fin; setTimeout(fin,2500) } else fin();
+})();
 </script>
+<script src="pro.js?v=1796990581"></script>
 </body>
 </html>

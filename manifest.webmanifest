@@ -1,16 +1,24 @@
 {
+  "id": "./",
   "name": "Arpeggio · Perfumería",
   "short_name": "Arpeggio",
-  "description": "Perfumería en Santo Domingo. Perfumes inspirados, pedidos por WhatsApp.",
+  "description": "Más de 380 aromas en nuestro frasco de 30 ml. Pídelos por WhatsApp en Santo Domingo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#121212",
+  "orientation": "any",
+  "background_color": "#08080a",
+  "theme_color": "#09090b",
+  "categories": ["shopping", "lifestyle"],
   "icons": [
-    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "img/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Encuentra tu aroma", "url": "./?test=1", "icons": [{ "src": "img/iconos/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Mujeres", "url": "./?g=M" },
+    { "name": "Hombres", "url": "./?g=H" }
   ]
 }
