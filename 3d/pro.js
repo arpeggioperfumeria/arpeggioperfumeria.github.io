@@ -177,3 +177,25 @@ if(RS.length){
   let p=0; const t=setInterval(()=>{ p=Math.min(92,p+8+Math.random()*10); st.textContent=`.carga i::after{width:${p}%}`; if(cg.classList.contains('fuera')){st.textContent='.carga i::after{width:100%}';clearInterval(t)} },120);
 })();
 })();
+
+/* ---------------- app instalable ---------------- */
+(function(){
+  if('serviceWorker' in navigator && location.protocol=='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const yaEsApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(ua.includes('Mac')&&'ontouchend' in document), android=/Android/.test(ua);
+  let aviso=null; const b=$('bApp');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;b.hidden=false});
+  addEventListener('appinstalled',()=>{b.hidden=true;$('cApp').classList.remove('on');toast('¡Listo! Arpeggio quedó instalada')});
+  if(!yaEsApp && (ios||android||location.protocol=='https:')) b.hidden=false;
+  const PASOS=ios?`<ol><li>Toca <b>Compartir</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> abajo en Safari.</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. Ya está en tu pantalla.</li></ol>`
+    :android?`<ol><li>Toca los <b>tres puntitos ⋮</b> arriba en Chrome.</li><li>Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>`
+    :`<ol><li>En Chrome, toca el ícono de <b>instalar</b> al final de la barra de dirección (una pantallita con flecha).</li><li>O en el menú <b>⋮ → Transmitir, guardar y compartir → Instalar página como app</b>.</li><li>Confirma con <b>Instalar</b>. Queda en tus aplicaciones.</li></ol>`;
+  b.onclick=async()=>{
+    if(aviso){ aviso.prompt(); const r=await aviso.userChoice; if(r.outcome=='accepted'){aviso=null;b.hidden=true} return }
+    $('aPasos').innerHTML=PASOS; $('cApp').classList.add('on');
+  };
+  $('aCerrar').onclick=()=>$('cApp').classList.remove('on');
+  $('cApp').onclick=e=>{if(e.target.id=='cApp')$('cApp').classList.remove('on')};
+  // atajo del ícono: "Encuentra tu aroma"
+  if(new URLSearchParams(location.search).get('test')) setTimeout(()=>document.querySelector('[data-test]')?.click(),900);
+})();

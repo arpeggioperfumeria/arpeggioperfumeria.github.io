@@ -8,6 +8,13 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Arpeggio · Perfumería"><meta property="og:description" content="Más de 380 aromas en nuestro frasco de 30 ml. Pídelos por WhatsApp en Santo Domingo."><meta property="og:image" content="https://arpeggioperfumeria.github.io/iconos/compartir.jpg?v=2"><meta property="og:url" content="https://arpeggioperfumeria.github.io/3d/">
 <meta name="description" content="Arpeggio perfumería: más de 380 aromas de diseñador, árabes y nicho en nuestro frasco de 30 ml.">
 <meta name="theme-color" content="#09090b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/iconos/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arpeggio">
 <link rel="preload" href="img/bodoni.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"Bodoni";src:url("img/bodoni.ttf") format("truetype");font-weight:400 900;font-display:swap}
@@ -322,7 +329,7 @@ footer .redes{display:flex;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
-<link rel="stylesheet" href="pro.css?v=1796986579">
+<link rel="stylesheet" href="pro.css?v=1796987154">
 </head>
 <body>
 <div class="grano" aria-hidden="true"></div>
@@ -333,6 +340,7 @@ footer .redes{display:flex;gap:10px}
   <nav class="nav" id="nav"></nav>
   <div class="acc">
     <button class="btn test-btn" id="bTest">Encuentra tu aroma</button>
+    <button class="ico" id="bApp" aria-label="Descargar la app" title="Descargar la app" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></button>
     <button class="ico" id="bSon" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="ico" id="bBusca" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="ico" id="bCarro" aria-label="Tu carrito"><svg class="carro" viewBox="50 -2 250 214" aria-hidden="true"><g transform="translate(350,0) scale(-1,1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M292 5L247 7L196 138" stroke-width="11"/><path d="M58 46H233M60 46L72 130L196 138" stroke-width="11"/><path d="M88 46V132M113 46V133M138 46V135M163 46V136M188 46V137M64 74H222M68 102H211" stroke-width="7"/><path d="M196 138C204 158 224 162 228 182H66" stroke-width="10"/><circle cx="86" cy="198" r="9" stroke-width="6"/><circle cx="212" cy="198" r="9" stroke-width="6"/></g></svg><span class="n" id="nCarro" hidden>0</span></button>
@@ -462,6 +470,14 @@ footer .redes{display:flex;gap:10px}
   <div class="tcuerpo" id="tCuerpo"></div>
 </div>
 
+<div class="capa" id="cApp"><div class="appi">
+  <button class="cerrar" id="aCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img src="img/iconos/icono-192.png" alt="" width="84" height="84">
+  <h3>Descarga la app de Arpeggio</h3>
+  <p>Queda en tu pantalla de inicio con su ícono, abre sin la barra del navegador y funciona aunque no tengas internet.</p>
+  <div id="aPasos"></div>
+</div></div>
+
 <div class="velo" id="velo"></div>
 <aside class="cajon" id="cajon" aria-label="Tu carrito">
   <div class="cab"><h3>Tu carrito<small id="cCant"></small></h3><button class="ico" id="cCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -470,13 +486,13 @@ footer .redes{display:flex;gap:10px}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="datos/datos.js?v=1796986579"></script>
-<script src="datos/fichas.js?v=1796986579"></script>
-<script src="datos/frascos.js?v=1796986579"></script>
-<script src="datos/colores.js?v=1796986579"></script>
-<script src="datos/etiquetas.js?v=1796986579"></script>
-<script src="datos/tienda.js?v=1796986579"></script>
-<script src="datos/enlaces.js?v=1796986579"></script>
+<script src="datos/datos.js?v=1796987154"></script>
+<script src="datos/fichas.js?v=1796987154"></script>
+<script src="datos/frascos.js?v=1796987154"></script>
+<script src="datos/colores.js?v=1796987154"></script>
+<script src="datos/etiquetas.js?v=1796987154"></script>
+<script src="datos/tienda.js?v=1796987154"></script>
+<script src="datos/enlaces.js?v=1796987154"></script>
 <script>
 /* ===================== ajustes ===================== */
 const WA='18292324326';
@@ -833,6 +849,6 @@ function guardaURL(det){
   const im=pool.get(act)?.querySelector('img'); if(im&&!im.complete){ im.onload=fin; setTimeout(fin,4000) } else fin();
 })();
 </script>
-<script src="pro.js?v=1796986579"></script>
+<script src="pro.js?v=1796987154"></script>
 </body>
 </html>
