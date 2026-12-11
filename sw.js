@@ -1,6 +1,6 @@
 // Arpeggio — service worker: guarda la página y las fotos para abrirla sin internet.
 // preparar.py cambia VERSION cada vez que cambian los archivos, así el celular baja lo nuevo.
-const VERSION = '5e10c32577';
+const VERSION = '5e10c32578';
 const BASE = 'aroma-base-' + VERSION;
 const FOTOS = 'aroma-fotos-' + VERSION;
 const FUENTES = 'aroma-fuentes';
@@ -57,6 +57,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // La página 3D (/3d/) maneja sus propias versiones de fotos: no se guarda aquí.
+  if (url.pathname.startsWith('/3d/')) return;
 
   // Fotos: primero lo guardado.
   if (url.pathname.includes('/img/')) {
