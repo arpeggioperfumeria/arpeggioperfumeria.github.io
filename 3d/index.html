@@ -275,6 +275,8 @@ footer .redes{display:flex;gap:10px}
 .ci{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .ci img{width:64px;height:80px;object-fit:contain}
 .ci b{font-family:var(--serif);font-weight:500;font-size:17px;display:block}
+.ci [data-ver]{cursor:pointer}.ci img[data-ver]{transition:transform .3s}.ci img[data-ver]:hover{transform:scale(1.06)}
+.ci b i{font-family:var(--sans);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#e5c98d;margin-left:6px;white-space:nowrap}
 .ci span{font-size:12px;color:var(--mute)}
 .ci .ctl{display:flex;gap:6px;margin-top:8px;align-items:center}
 .ci .ctl button{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px}
@@ -329,7 +331,7 @@ footer .redes{display:flex;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
-<link rel="stylesheet" href="pro.css?v=1796987154">
+<link rel="stylesheet" href="pro.css?v=1796987242">
 </head>
 <body>
 <div class="grano" aria-hidden="true"></div>
@@ -486,13 +488,13 @@ footer .redes{display:flex;gap:10px}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="datos/datos.js?v=1796987154"></script>
-<script src="datos/fichas.js?v=1796987154"></script>
-<script src="datos/frascos.js?v=1796987154"></script>
-<script src="datos/colores.js?v=1796987154"></script>
-<script src="datos/etiquetas.js?v=1796987154"></script>
-<script src="datos/tienda.js?v=1796987154"></script>
-<script src="datos/enlaces.js?v=1796987154"></script>
+<script src="datos/datos.js?v=1796987242"></script>
+<script src="datos/fichas.js?v=1796987242"></script>
+<script src="datos/frascos.js?v=1796987242"></script>
+<script src="datos/colores.js?v=1796987242"></script>
+<script src="datos/etiquetas.js?v=1796987242"></script>
+<script src="datos/tienda.js?v=1796987242"></script>
+<script src="datos/enlaces.js?v=1796987242"></script>
 <script>
 /* ===================== ajustes ===================== */
 const WA='18292324326';
@@ -640,7 +642,7 @@ const linkPedido=()=>new URL(SITIO+'pedido.html?p='+cart.map(c=>`${c}.${mlDe(c)}
 function pintaCarro(){
   const u=cart.reduce((t,c)=>t+uds(c),0), n=$('nCarro'); n.hidden=!u; n.textContent=u;
   $('cCant').textContent=u?`${u} perfume${u==1?'':'s'}`:'';
-  $('cLista').innerHTML=(cart.length?cart.map(c=>{const p=BY[c];return `<div class="ci"><img src="${foto(c)}" alt=""><div><b>${esc(p.n)}</b><span>${esc(p.m)}</span>
+  $('cLista').innerHTML=(cart.length?cart.map(c=>{const p=BY[c];return `<div class="ci"><img src="${foto(c)}" alt="Ver ${esc(p.n)}" data-ver="${c}" role="button" tabindex="0"><div><b data-ver="${c}" role="button" tabindex="0">${esc(p.n)} <i>Ver ›</i></b><span>${esc(p.m)}</span>
     <div class="ctl"><button data-t="${c}" data-ml="30" class="${mlDe(c)==30?'on':''}">30 ml</button><button data-t="${c}" data-ml="10" class="${mlDe(c)==10?'on':''}">10 ml</button>
     <button data-q="${c}" data-d="-1" aria-label="Uno menos">−</button><span>${uds(c)}</span><button data-q="${c}" data-d="1" aria-label="Uno más">+</button></div></div>
     <div class="pr">${rd(sub(c))}<button data-rm="${c}">Quitar</button></div></div>`}).join('')
@@ -651,7 +653,8 @@ function pintaCarro(){
   $('cTot').innerHTML=cart.length?`<div><span>Total · incluye impuestos</span><b>${rd(total)}</b></div><a class="wa" href="${waLink(msg)}" target="_blank" rel="noopener">${WAICON} Enviar por WhatsApp</a>`:'';
   pintaAdd(); if($('det').classList.contains('abierto')) pintaDet(); pintaFrascos();
 }
-$('cLista').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+$('cLista').onclick=e=>{const v=e.target.closest('[data-ver]');if(v){cajon(false);if($('det').classList.contains('abierto'))cerrar();irA(v.dataset.ver,true);return}
+  const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t){const c=b.dataset.t;b.dataset.ml=='30'?delete tam[c]:tam[c]=+b.dataset.ml}
   else if(b.dataset.q){const c=b.dataset.q,n=uds(c)+(+b.dataset.d);if(n<1){alterna(c);return}n==1?delete cant[c]:cant[c]=n}
   else if(b.dataset.rm){alterna(b.dataset.rm);return}
@@ -849,6 +852,6 @@ function guardaURL(det){
   const im=pool.get(act)?.querySelector('img'); if(im&&!im.complete){ im.onload=fin; setTimeout(fin,4000) } else fin();
 })();
 </script>
-<script src="pro.js?v=1796987154"></script>
+<script src="pro.js?v=1796987242"></script>
 </body>
 </html>
