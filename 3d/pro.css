@@ -166,3 +166,52 @@ button.marca:hover{text-decoration-color:currentColor;color:var(--ink)}
 .appi ol{text-align:left;display:grid;gap:12px;padding-left:22px;font-size:15px;line-height:1.45}
 .appi ol svg{width:17px;height:17px;vertical-align:-3px}
 .appi b{color:#e5c98d;font-weight:600}
+
+/* ---------- casita: volver al inicio ---------- */
+.cerrar.casa{right:auto;left:clamp(14px,3vw,36px)}
+.cerrar.casa svg{width:19px;height:19px}
+
+/* ---------- catálogo en cuadrícula ---------- */
+.verlista{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:3px;transition:color .3s,border-color .3s}
+.verlista:hover{color:var(--ink);border-color:var(--ink)}
+.verlista svg{width:14px;height:14px}
+.catalogo{padding:12vh clamp(14px,4vw,60px) 10vh;background:#0b0b0d;scroll-margin-top:60px}
+.ccab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+.ccab small{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.ccab h3{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,72px);line-height:.95;margin-top:10px}
+.cbus{display:flex;gap:10px;flex-wrap:wrap}
+.cq{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:0 16px;background:rgba(255,255,255,.04)}
+.cq svg{width:16px;height:16px;opacity:.6}
+.cq input{background:none;border:0;outline:none;color:var(--ink);font-size:14px;padding:12px 0;width:min(240px,52vw)}
+.cbus select{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:0 14px;font-size:13px;height:44px}
+.cbus select option{background:#111}
+.cnum{max-width:1400px;margin:22px auto 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cnum button{color:#e5c98d;text-decoration:underline;text-underline-offset:4px;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-left:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,30%),1fr));gap:12px;max-width:1400px;margin:0 auto}
+.cc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 16px;border-radius:18px;cursor:pointer;
+  background:radial-gradient(90% 70% at 50% 30%,color-mix(in srgb,var(--cc) 30%,transparent),transparent 75%),rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;content-visibility:auto;contain-intrinsic-size:auto 250px}
+.cc:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.cc{min-width:0}
+.cim{height:150px;width:100%;margin-bottom:10px;position:relative}
+.cim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.45));transition:transform .4s}
+.cc:hover .cim img{transform:scale(1.06) rotate(-3deg)}
+.cc b{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.1}
+.cc span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.cet{position:absolute;top:10px;left:10px;font-size:8.5px!important;letter-spacing:.12em!important;font-weight:700;padding:3px 7px;border-radius:99px;color:#17130c!important;background:linear-gradient(135deg,#f3dfa8,#d9b56a);margin:0!important;z-index:1}
+.cet[data-e="Listo para entregar"]{background:rgba(120,210,150,.18);color:#bfeccd!important;font-weight:600}
+.cet[data-e="Nuevo"]{background:linear-gradient(135deg,#fff,#d9e4f2)}
+.cadd{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);font-size:18px;line-height:1;display:grid;place-items:center;transition:.3s;z-index:1}
+.cadd:hover{background:var(--ink);color:#111}
+.cadd.on{background:var(--ink);color:#111;font-size:14px}
+.cvac{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.cvac a{color:var(--ink)}
+@media (max-width:700px){
+  .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cc{padding:10px 6px 12px;border-radius:14px;contain-intrinsic-size:auto 190px}
+  .cim{height:104px;margin-bottom:8px}
+  .cc b{font-size:13.5px}.cc span{font-size:8.5px;letter-spacing:.1em}
+  .cadd{width:26px;height:26px;font-size:15px;top:5px;right:5px}
+  .cet{display:none}
+  .cbus,.cq{width:100%}.cq input{width:100%}.cbus select{width:100%}
+}

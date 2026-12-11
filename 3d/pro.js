@@ -199,3 +199,48 @@ if(RS.length){
   // atajo del ícono: "Encuentra tu aroma"
   if(new URLSearchParams(location.search).get('test')) setTimeout(()=>document.querySelector('[data-test]')?.click(),900);
 })();
+
+// casita del detalle: cierra y vuelve al principio de la página
+$('dCasa').onclick=()=>{ cerrar(); scrollTo({top:0,behavior:'smooth'}) };
+
+/* ---------------- catálogo en cuadrícula: todos los perfumes, chiquitos, para llegar rápido ---------------- */
+(function(){
+  const grid=$('catGrid'); let clave='';
+  const ped=c=>(typeof PEDIDOS!='undefined'&&PEDIDOS[c])||0;
+  function pintaCat(){
+    const q=norm($('catQ').value.trim()), orden=$('catOrden').value;
+    let lista=L.filter(p=>!q||norm(p.n+' '+p.m).includes(q));
+    if(orden=='az') lista=[...lista].sort((a,b)=>a.n.localeCompare(b.n,'es'));
+    else if(orden=='marca') lista=[...lista].sort((a,b)=>a.m.localeCompare(b.m,'es')||a.n.localeCompare(b.n,'es'));
+    else lista=[...lista].sort((a,b)=>ped(b.c)-ped(a.c)||(etis(b.c).length-etis(a.c).length)||a.n.localeCompare(b.n,'es'));
+    $('catLbl').textContent=F.m||F.f||(F.s?SECC[F.s]:F.g=='M'?'Mujeres':F.g=='H'?'Hombres':'Colección');
+    $('catNum').innerHTML=`${lista.length} perfume${lista.length==1?'':'s'}`+((F.g||F.s||F.f||F.m)?` · <button data-todo>Ver todos los 382</button>`:'');
+    const k=lista.map(p=>p.c).join()+'|'+cart.join();
+    if(k===clave) return; clave=k;
+    grid.innerHTML=lista.length?lista.map(p=>{const e=etis(p.c)[0], on=cart.includes(p.c);
+      return `<div class="cc" data-c="${p.c}" style="--cc:${colorDe(p.c)[0]}">
+        ${e?`<span class="cet" data-e="${esc(e)}">${esc(e)}</span>`:''}
+        <div class="cim"><img data-src="${foto(p.c)}" alt="${esc(p.n)}, ${esc(p.m)}" decoding="async"></div>
+        <b>${esc(p.n)}</b><span>${esc(p.m)}</span>
+        <button class="cadd${on?' on':''}" data-add="${p.c}" aria-label="${on?'Quitar del carrito':'Agregar al carrito'}">${on?'✓':'+'}</button></div>`}).join('')
+      :`<p class="cvac">No encontramos «${esc($('catQ').value)}». <a href="${waLink('Hola Arpeggio, ¿tienen '+$('catQ').value+'?')}" target="_blank" rel="noopener">Pídelo por WhatsApp</a></p>`;
+    miraFotos();
+  }
+  // las fotos de la lista se bajan solo cuando te vas acercando a ellas
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const im=e.target; im.src=im.dataset.src; io.unobserve(im) } }),{rootMargin:'600px 0px'});
+  const miraFotos=()=>grid.querySelectorAll('img[data-src]:not([src])').forEach(im=>io.observe(im));
+  grid.onclick=e=>{
+    const a=e.target.closest('[data-add]'); if(a){ alterna(a.dataset.add); return }
+    const t=e.target.closest('[data-c]'); if(!t) return;
+    const k=L.findIndex(p=>p.c==t.dataset.c); if(k<0) return;
+    ir(k); abrir(t);                                   // abre el detalle sin moverte de la lista
+  };
+  $('catNum').onclick=e=>{ if(e.target.closest('[data-todo]')){ F={g:'',s:'',f:'',m:''}; aplica(); } };
+  let tq; $('catQ').oninput=()=>{clearTimeout(tq);tq=setTimeout(pintaCat,120)};
+  $('catOrden').onchange=pintaCat;
+  $('bLista').onclick=()=>$('catalogo').scrollIntoView({behavior:'smooth'});
+  // se repinta cuando cambian los filtros o el carrito
+  const ap=window.aplica; window.aplica=function(k){ ap(k); pintaCat() };
+  const pc=window.pintaCarro; window.pintaCarro=function(){ pc(); pintaCat() };
+  pintaCat();
+})();
