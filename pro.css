@@ -217,3 +217,4 @@ button.marca:hover{text-decoration-color:currentColor;color:var(--ink)}
 }
 .appi .avi{font-size:13.5px;color:var(--mute);line-height:1.5;margin:14px 0 4px;text-align:center}
 .appi .btn{margin-top:16px;justify-content:center}
+.pie-app{margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e5c98d;text-decoration:underline;text-underline-offset:4px}

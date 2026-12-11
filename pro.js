@@ -184,13 +184,15 @@ if(RS.length){
   const yaEsApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(ua.includes('Mac')&&'ontouchend' in document), android=/Android/.test(ua);
   let aviso=null; const b=$('bApp');
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;b.hidden=false});
+  // No se ataja el aviso: Chrome muestra solo su «Instalar» / «Agregar a la pantalla principal», como antes.
+  addEventListener('beforeinstallprompt',e=>{aviso=e});
   addEventListener('appinstalled',()=>{b.hidden=true;$('cApp').classList.remove('on');toast('¡Listo! Arpeggio quedó instalada')});
   const WEB='https://arpeggioperfumeria.github.io/';
   const local=location.protocol=='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const dentroDeApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\/|Snapchat|WhatsApp/i.test(ua);
   const iosOtro=ios&&/CriOS|FxiOS|EdgiOS/.test(ua);
-  if(!yaEsApp) b.hidden=false;
+  // El botón propio solo sale donde Chrome no puede instalar por su cuenta: iPhone, dentro de Instagram/TikTok/WhatsApp, o la copia de la computadora.
+  if(!yaEsApp && (ios||dentroDeApp||local)) b.hidden=false;
   const SVGC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   function pasos(){
     if(local) return `<p class="avi">Estás viendo la copia guardada en la computadora. Una copia así no se puede instalar: la app se descarga desde la página en internet.</p><a class="btn lleno" href="${WEB}" target="_blank" rel="noopener">Abrir arpeggioperfumeria.github.io</a>`;
@@ -204,6 +206,8 @@ if(RS.length){
     if(aviso&&!local){ aviso.prompt(); const r=await aviso.userChoice; if(r.outcome=='accepted'){aviso=null;b.hidden=true} return }
     $('aPasos').innerHTML=pasos(); $('cApp').classList.add('on');
   };
+  // en el pie de página siempre hay un «Descargar la app» con los pasos
+  $('pApp').onclick=async()=>{ if(aviso&&!local){ aviso.prompt(); await aviso.userChoice; aviso=null; return } $('aPasos').innerHTML=pasos(); $('cApp').classList.add('on') };
   $('aPasos').onclick=async e=>{ if(e.target.closest('[data-copiar]')){ try{await navigator.clipboard.writeText(WEB);toast('Enlace copiado: pégalo en Safari o Chrome')}catch(_){toast(WEB)} } };
   $('aCerrar').onclick=()=>$('cApp').classList.remove('on');
   $('cApp').onclick=e=>{if(e.target.id=='cApp')$('cApp').classList.remove('on')};
