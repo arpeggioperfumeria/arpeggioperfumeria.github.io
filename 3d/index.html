@@ -331,7 +331,7 @@ footer .redes{display:flex;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
-<link rel="stylesheet" href="pro.css?v=1796989476">
+<link rel="stylesheet" href="pro.css?v=1796989938">
 </head>
 <body>
 <div class="grano" aria-hidden="true"></div>
@@ -502,13 +502,13 @@ footer .redes{display:flex;gap:10px}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="datos/datos.js?v=1796989476"></script>
-<script src="datos/fichas.js?v=1796989476"></script>
-<script src="datos/frascos.js?v=1796989476"></script>
-<script src="datos/colores.js?v=1796989476"></script>
-<script src="datos/etiquetas.js?v=1796989476"></script>
-<script src="datos/tienda.js?v=1796989476"></script>
-<script src="datos/enlaces.js?v=1796989476"></script>
+<script src="datos/datos.js?v=1796989938"></script>
+<script src="datos/fichas.js?v=1796989938"></script>
+<script src="datos/frascos.js?v=1796989938"></script>
+<script src="datos/colores.js?v=1796989938"></script>
+<script src="datos/etiquetas.js?v=1796989938"></script>
+<script src="datos/tienda.js?v=1796989938"></script>
+<script src="datos/enlaces.js?v=1796989938"></script>
 <script>
 /* ===================== ajustes ===================== */
 const WA='18292324326';
@@ -541,7 +541,7 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 /* ===================== filtros ===================== */
 let F={g:'',s:'',f:'',m:''}, L=TODOS, act=0;
 const esGen=(p,g)=>!g||p.g==g||p.u;
-const NAVS=[['Mujeres',{g:'M',s:'',f:''}],['Hombres',{g:'H',s:'',f:''}],['Árabes',{g:'',s:'arabes',f:''}],['Nicho',{g:'',s:'nicho',f:''}],['Diseñador',{g:'',s:'disenador',f:''}],['Todo',{g:'',s:'',f:''}],['Catálogo','#catalogo'],['Marcas','marcas'],['Frascos','#frascos'],['Cómo pedir','#como']];
+const NAVS=[['Mujeres',{g:'M',s:'',f:''}],['Hombres',{g:'H',s:'',f:''}],['Árabes',{g:'',s:'arabes',f:''}],['Nicho',{g:'',s:'nicho',f:''}],['Diseñador',{g:'',s:'disenador',f:''}],['Catálogo','#catalogo'],['Frascos','#frascos'],['Cómo pedir','#como']];
 function aplica(keep){
   L=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.f||p.f==F.f)&&(!F.m||p.m==F.m));
   const k=keep?L.findIndex(p=>p.c==keep):-1;
@@ -866,6 +866,6 @@ function guardaURL(det){
   const im=pool.get(act)?.querySelector('img'); if(im&&!im.complete){ im.onload=fin; setTimeout(fin,2500) } else fin();
 })();
 </script>
-<script src="pro.js?v=1796989476"></script>
+<script src="pro.js?v=1796989938"></script>
 </body>
 </html>
