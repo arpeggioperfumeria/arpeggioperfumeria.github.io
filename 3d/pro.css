@@ -1,0 +1,126 @@
+/* ===== mejoras "pro": etiquetas, parecidos, test, entrada, sonido, reseñas, entrega, compartir ===== */
+
+/* ---------- etiquetas ---------- */
+.tag.eti{border-color:transparent;color:#17130c;background:linear-gradient(135deg,#f3dfa8,#d9b56a);font-weight:600}
+.tag.eti[data-e="Listo para entregar"]{background:rgba(120,210,150,.16);color:#bfeccd;border:1px solid rgba(140,220,165,.4);font-weight:500}
+.tag.eti[data-e="Nuevo"]{background:linear-gradient(135deg,#ffffff,#d9e4f2)}
+.tag.eti[data-e="Top árabe"]{background:linear-gradient(135deg,#f6d39a,#c9893f)}
+.chapa{position:absolute;left:50%;top:-6px;translate:-50% -100%;white-space:nowrap;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  padding:4px 8px;border-radius:99px;color:#17130c;background:linear-gradient(135deg,#f3dfa8,#d9b56a);box-shadow:0 6px 18px rgba(0,0,0,.35);
+  opacity:0;transition:opacity .5s;pointer-events:none}
+.chapa[data-e="Nuevo"]{background:linear-gradient(135deg,#fff,#d9e4f2)}
+.chapa[data-e="Top árabe"]{background:linear-gradient(135deg,#f6d39a,#c9893f)}
+.b.centro .chapa{opacity:1}
+
+/* ---------- compartir ---------- */
+.btn.comp{display:inline-flex;align-items:center;gap:8px}
+.btn.comp svg{width:16px;height:16px}
+@media (max-width:900px){.btn.comp span{display:none}.btn.comp{padding:12px 13px}}
+
+/* ---------- parecidos ---------- */
+.pare{position:relative;z-index:1;padding:10px clamp(20px,5vw,80px) 150px;max-width:1300px;margin:0 auto}
+.pare:empty{display:none}
+.pare h4{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;opacity:.8}
+.pare h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,40px);margin:8px 0 22px}
+.pare .lista-p{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pare button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 8px 16px;border-radius:18px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;perspective:600px}
+.pare button:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.pare button img{height:130px;width:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pare button:hover img{transform:rotateY(-14deg) scale(1.06)}
+.pare b{font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.1}
+.pare span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.pare i{font-style:normal;font-size:11px;opacity:.75}
+@media (max-width:900px){.pare .lista-p{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .pare button{scroll-snap-align:start}.pare{padding-bottom:170px}}
+
+/* ---------- botón del test en la cabecera ---------- */
+.test-btn{padding:10px 16px;font-size:10px;letter-spacing:.16em;white-space:nowrap}
+#bSon .mudo{display:block}#bSon .ondas{display:none}
+#bSon[aria-pressed="true"] .mudo{display:none}#bSon[aria-pressed="true"] .ondas{display:block}
+@media (max-width:1180px){.test-btn{display:none}}
+
+/* ---------- llamada al test ---------- */
+.ctest{text-align:center;padding:14vh 20px;background:radial-gradient(60% 70% at 50% 50%,rgba(217,181,106,.12),transparent 70%),#08080a;position:relative;overflow:hidden}
+.ctest small{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.ctest h3{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,88px);line-height:.95;margin:14px 0 18px}
+.ctest h3 em{font-style:italic;font-weight:400;color:#e5c98d}
+.ctest p{color:var(--mute);font-size:16px;margin-bottom:28px}
+
+/* ---------- capa del test ---------- */
+.test{position:fixed;inset:0;z-index:70;background:radial-gradient(80% 70% at 50% 40%,#1c1a17,#08080a 80%);display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;overflow-y:auto}
+.test.on{opacity:1;visibility:visible;transition:opacity .5s}
+.test .cerrar{position:absolute;top:22px;right:22px;z-index:2}
+.tbarra{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.08)}
+.tbarra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b56a,#f3dfa8);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.tcuerpo{margin:auto;width:min(980px,100%);padding:90px 22px 60px;text-align:center}
+.tcuerpo small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.tcuerpo h3{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1;margin:14px 0 36px}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:820px;margin:0 auto}
+.tops button{padding:26px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:10px;align-items:center;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.tops button:hover{transform:translateY(-5px);background:rgba(255,255,255,.08);border-color:rgba(243,223,168,.6)}
+.tops button b{font-family:var(--serif);font-weight:500;font-size:24px}
+.tops button span{font-size:13px;color:var(--mute);line-height:1.4}
+.tops button .em{font-size:30px;line-height:1}
+.tpaso{animation:tpaso .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tpaso{from{opacity:0;transform:translateY(26px)}}
+.tvolver{margin-top:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.gana{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:10px auto 30px;align-items:end}
+.gana .g{display:flex;flex-direction:column;align-items:center;gap:8px;perspective:900px}
+.gana .g .f3{height:min(36vh,320px);width:100%;position:relative;transform-style:preserve-3d;animation:gflot 6s ease-in-out infinite;cursor:pointer}
+.gana .g:nth-child(2) .f3{height:min(42vh,370px);animation-delay:-2s}
+.gana .g:nth-child(3) .f3{animation-delay:-4s}
+.gana .g img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(0,0,0,.55));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gana .g:hover img{transform:rotateY(-18deg) scale(1.05)}
+.gana .g .sombra{width:60%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent)}
+.gana .g .pos{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:#e5c98d}
+.gana .g b{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.05}
+.gana .g span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.gana .g .por{font-size:12.5px;color:rgba(244,241,234,.8);max-width:26ch;line-height:1.45}
+.gana .g .bts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.gana .g .btn{padding:10px 14px;font-size:10px}
+.gana .g{animation:gentra .9s cubic-bezier(.2,.9,.2,1) backwards}
+.gana .g:nth-child(1){animation-delay:.15s}.gana .g:nth-child(2){animation-delay:0s}.gana .g:nth-child(3){animation-delay:.3s}
+@keyframes gentra{from{opacity:0;transform:translateY(-60vh) rotate(-14deg)}70%{transform:translateY(10px)}}
+@keyframes gflot{0%,100%{transform:translateY(0) rotateY(-6deg)}50%{transform:translateY(-12px) rotateY(6deg)}}
+@media (max-width:700px){.gana{grid-template-columns:1fr;gap:34px}.gana .g:nth-child(2){order:-1}.gana .g .f3,.gana .g:nth-child(2) .f3{height:34vh}}
+
+/* ---------- entrada ---------- */
+.carga{transition:transform 1.2s cubic-bezier(.7,0,.2,1),opacity .6s .7s,visibility 0s 1.3s}
+.carga.fuera{transform:translateY(-100%);opacity:1}
+.carga img{clip-path:inset(0 100% 0 0);filter:blur(6px);animation:logoEntra 1.6s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes logoEntra{to{clip-path:inset(0 0 0 0);filter:blur(0)}}
+.carga i::after{animation:none;width:0;background:linear-gradient(90deg,#d9b56a,#f3dfa8);transition:width .5s}
+.carga small{display:block;margin-top:16px;font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--mute);opacity:0;animation:aparece .8s 1s forwards}
+@keyframes aparece{to{opacity:1}}
+@keyframes entra{0%{opacity:0;translate:0 -70vh;rotate:-18deg}60%{opacity:1;translate:0 14px;rotate:3deg}80%{translate:0 -6px;rotate:-1deg}100%{translate:0 0;rotate:0deg}}
+.b.entra{animation-duration:1.4s}
+
+/* ---------- reseñas ---------- */
+.resenas{padding:14vh clamp(18px,5vw,70px);background:#0b0b0d}
+.resenas .cab{text-align:center;margin-bottom:6vh}
+.resenas .cab small{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.resenas .cab h3{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,76px);line-height:.95;margin-top:12px}
+.lres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1200px;margin:0 auto}
+.res1{padding:26px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:14px}
+.res1 .est{color:#e5c98d;letter-spacing:.2em;font-size:14px}
+.res1 p{font-family:var(--serif);font-size:20px;line-height:1.35}
+.res1 .quien{display:flex;align-items:center;gap:12px;margin-top:auto}
+.res1 .quien img.av{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.res1 .quien b{font-size:13px;letter-spacing:.06em}
+.res1 .quien button{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:11px;color:var(--mute);text-align:right}
+.res1 .quien button img{height:46px}
+
+/* ---------- entrega ---------- */
+.entrega{padding:12vh clamp(18px,5vw,70px);background:linear-gradient(#08080a,#0d0c0b)}
+.entrega .cab{text-align:center;margin-bottom:6vh}
+.entrega .cab small{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.entrega .cab h3{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,76px);line-height:.95;margin-top:12px}
+.lent{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1150px;margin:0 auto}
+.ent1{padding:26px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035)}
+.ent1 svg{width:30px;height:30px;color:#e5c98d;margin-bottom:16px}
+.ent1 h5{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:8px}
+.ent1 p{color:var(--mute);font-size:14.5px;line-height:1.55}
+.ent1 p b{color:var(--ink);font-weight:500}
