@@ -65,14 +65,16 @@ window.abrir=function(el){ abrirOrig(el); suena('abre') };
 
 /* ---------------- compartir ---------------- */
 function enlace(c){
-  if(TI.url) return TI.url.replace(/\/?$/,'/')+'p/'+c+'.html';                    // página con foto para WhatsApp
+  const nom=(typeof ENLACES!='undefined'&&ENLACES[c])||c;
+  if(TI.url) return TI.url.replace(/\/?$/,'/')+'p/'+nom+'.html';                // página con foto para WhatsApp
   const u=new URL(location.href.split('?')[0]); u.searchParams.set('c',c); u.searchParams.set('ver','1'); return u.href;
 }
+// Compartir = copiar el enlace del perfume, nada más
 $('dComp').onclick=async()=>{
-  const p=L[act]; if(!p) return; const url=enlace(p.c), texto=`${p.n} de ${p.m} en Arpeggio — míralo aquí:`;
-  if(navigator.share){ try{ await navigator.share({title:`${p.n} · Arpeggio`,text:texto,url}); return }catch(e){ if(e.name=='AbortError') return } }
-  try{ await navigator.clipboard.writeText(url); toast('Enlace copiado') }catch(e){}
-  open(waLink(texto+' '+url),'_blank','noopener');
+  const p=L[act]; if(!p) return; const url=enlace(p.c);
+  let ok=false; try{ await navigator.clipboard.writeText(url); ok=true }catch(e){}
+  if(!ok){ const t=document.createElement('textarea'); t.value=url; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try{ok=document.execCommand('copy')}catch(e){} t.remove() }
+  toast(ok?'Enlace copiado: '+url.replace(/^https?:\/\//,''):url);
 };
 
 /* ---------------- test "Encuentra tu aroma" ---------------- */

@@ -322,7 +322,7 @@ footer .redes{display:flex;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
-<link rel="stylesheet" href="pro.css">
+<link rel="stylesheet" href="pro.css?v=1796986355">
 </head>
 <body>
 <div class="grano" aria-hidden="true"></div>
@@ -335,7 +335,7 @@ footer .redes{display:flex;gap:10px}
     <button class="btn test-btn" id="bTest">Encuentra tu aroma</button>
     <button class="ico" id="bSon" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="ico" id="bBusca" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-    <button class="ico" id="bCarro" aria-label="Tu carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="nCarro" hidden>0</span></button>
+    <button class="ico" id="bCarro" aria-label="Tu carrito"><svg class="carro" viewBox="50 -2 250 214" aria-hidden="true"><g transform="translate(350,0) scale(-1,1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M292 5L247 7L196 138" stroke-width="11"/><path d="M58 46H233M60 46L72 130L196 138" stroke-width="11"/><path d="M88 46V132M113 46V133M138 46V135M163 46V136M188 46V137M64 74H222M68 102H211" stroke-width="7"/><path d="M196 138C204 158 224 162 228 182H66" stroke-width="10"/><circle cx="86" cy="198" r="9" stroke-width="6"/><circle cx="212" cy="198" r="9" stroke-width="6"/></g></svg><span class="n" id="nCarro" hidden>0</span></button>
     <button class="ico menu" id="bMenu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -356,7 +356,7 @@ footer .redes{display:flex;gap:10px}
   <button class="flecha der" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="contador" id="cont"><b>01</b><span>/ 382</span><i></i></div>
   <div class="info" id="info">
-    <div class="marca"></div><h1></h1><div class="tags"></div>
+    <button class="marca" id="iMarca" title="Ver todos los de esta marca"></button><h1></h1><div class="tags"></div>
     <div class="acciones"><button class="btn" id="bVer">Descubrir</button><button class="btn lleno" id="bAdd">Agregar</button></div>
   </div>
   <div class="baja">Baja<i></i></div>
@@ -407,6 +407,18 @@ footer .redes{display:flex;gap:10px}
   </div>
 </section>
 
+<section class="pide" id="pide">
+  <div class="pide-txt">
+    <small>Arpeggio · Perfumería</small>
+    <h3>Pide tu perfume</h3>
+    <p><b>Dónde estamos</b>Santo Domingo, República Dominicana</p>
+    <p><b>Pedidos</b>Por WhatsApp al 829-232-4326</p>
+    <p><b>Cómo pedir</b>Agrega a tu carrito los perfumes que quieras y envíanos un solo mensaje.</p>
+    <a class="btn oscuro" href="https://wa.me/18292324326?text=Hola%20Arpeggio" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+  <img class="dibujo" src="img/dibujo-estante.webp" alt="Dibujo de frascos de perfume en un estante" width="1300" height="588" loading="lazy">
+</section>
+
 <footer>
   <div><img class="logo" src="img/logo.svg" alt="Arpeggio"><p>Pedidos por WhatsApp al 829-232-4326<br>Perfumería · 2026</p></div>
   <div class="redes" id="redes"></div>
@@ -419,7 +431,7 @@ footer .redes{display:flex;gap:10px}
   <button class="navd s" id="dSig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="gig" id="dGig"></div>
   <div class="esc">
-    <div class="izq"><div class="marca" id="dMarca"></div><h2 id="dNom"></h2><p id="dDesc"></p><div class="tags" id="dTags"></div><div class="opina" id="dOpina"></div></div>
+    <div class="izq"><button class="marca" id="dMarca" title="Ver todos los de esta marca"></button><h2 id="dNom"></h2><p id="dDesc"></p><div class="tags" id="dTags"></div><div class="opina" id="dOpina"></div></div>
     <div class="frasco"><div class="gira" id="dGira"><div class="f" id="dF"><img id="dImg" alt=""><div class="brillo" id="dBrillo"></div></div></div></div>
     <div class="der"><div class="notas" id="dNotas"></div><div class="acordes" id="dAcordes"></div></div>
   </div>
@@ -428,9 +440,15 @@ footer .redes{display:flex;gap:10px}
     <div class="tam" id="dTam"></div>
     <button class="btn lleno" id="dAdd">Agregar al carrito</button>
     <a class="btn" id="dWa" target="_blank" rel="noopener">Pedir ya</a>
-    <button class="btn comp" id="dComp" aria-label="Compartir este perfume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
+    <button class="btn comp" id="dComp" aria-label="Compartir este perfume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Copiar enlace</span></button>
   </div>
 </div>
+
+<div class="capa" id="cMarcas"><div class="busca marcas-p">
+  <button class="cerrar" id="mCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <input id="qm" type="search" placeholder="Busca una marca" autocomplete="off">
+  <div id="lm"></div>
+</div></div>
 
 <div class="capa" id="cBusca"><div class="busca">
   <button class="cerrar" id="bCerrarB" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -452,12 +470,13 @@ footer .redes{display:flex;gap:10px}
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="datos/datos.js"></script>
-<script src="datos/fichas.js"></script>
-<script src="datos/frascos.js"></script>
-<script src="datos/colores.js"></script>
-<script src="datos/etiquetas.js"></script>
-<script src="datos/tienda.js"></script>
+<script src="datos/datos.js?v=1796986355"></script>
+<script src="datos/fichas.js?v=1796986355"></script>
+<script src="datos/frascos.js?v=1796986355"></script>
+<script src="datos/colores.js?v=1796986355"></script>
+<script src="datos/etiquetas.js?v=1796986355"></script>
+<script src="datos/tienda.js?v=1796986355"></script>
+<script src="datos/enlaces.js?v=1796986355"></script>
 <script>
 /* ===================== ajustes ===================== */
 const WA='18292324326';
@@ -488,11 +507,11 @@ const genNom=p=>p.u?'Unisex':p.g=='H'?'Hombre':'Mujer';
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 
 /* ===================== filtros ===================== */
-let F={g:'',s:'',f:''}, L=TODOS, act=0;
+let F={g:'',s:'',f:'',m:''}, L=TODOS, act=0;
 const esGen=(p,g)=>!g||p.g==g||p.u;
-const NAVS=[['Mujeres',{g:'M',s:'',f:''}],['Hombres',{g:'H',s:'',f:''}],['Árabes',{g:'',s:'arabes',f:''}],['Nicho',{g:'',s:'nicho',f:''}],['Diseñador',{g:'',s:'disenador',f:''}],['Todo',{g:'',s:'',f:''}],['Frascos','#frascos'],['Cómo pedir','#como']];
+const NAVS=[['Mujeres',{g:'M',s:'',f:''}],['Hombres',{g:'H',s:'',f:''}],['Árabes',{g:'',s:'arabes',f:''}],['Nicho',{g:'',s:'nicho',f:''}],['Diseñador',{g:'',s:'disenador',f:''}],['Todo',{g:'',s:'',f:''}],['Marcas','marcas'],['Frascos','#frascos'],['Cómo pedir','#como']];
 function aplica(keep){
-  L=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.f||p.f==F.f));
+  L=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.f||p.f==F.f)&&(!F.m||p.m==F.m));
   const k=keep?L.findIndex(p=>p.c==keep):-1;
   act=k>=0?k:0;
   pintaFiltros(); construye(true); ir(act,true); fila(); guardaURL();
@@ -501,19 +520,20 @@ function pintaFiltros(){
   const G=[['','Todos'],['M','Mujer'],['H','Hombre']], S=[['','Todo'],['disenador','Diseñador'],['arabes','Árabes'],['nicho','Nicho']];
   $('segG').innerHTML=G.map(([v,t])=>`<button data-g="${v}" class="${F.g==v?'on':''}">${t}</button>`).join('');
   $('segS').innerHTML=S.map(([v,t])=>`<button data-s="${v}" class="${F.s==v?'on':''}">${t}</button>`).join('');
-  const base=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)), cuenta={};
+  const base=TODOS.filter(p=>esGen(p,F.g)&&(!F.s||p.s==F.s)&&(!F.m||p.m==F.m)), cuenta={};
   base.forEach(p=>cuenta[p.f]=(cuenta[p.f]||0)+1);
-  $('fams').innerHTML=`<button data-f="" class="${!F.f?'on':''}">Todas<small>${base.length}</small></button>`+
+  $('fams').innerHTML=(F.m?`<button data-quita-m class="on marca-on">${esc(F.m)} ✕</button>`:`<button data-marcas class="bmarcas">Marcas ▾</button>`)+`<button data-f="" class="${!F.f?'on':''}">Todas<small>${base.length}</small></button>`+
     Object.keys(cuenta).sort().map(f=>`<button data-f="${esc(f)}" class="${F.f==f?'on':''}">${esc(f)}<small>${cuenta[f]}</small></button>`).join('');
-  const html=NAVS.map(([t,v],i)=>{const on=typeof v=='object'&&v.g==F.g&&v.s==F.s;return `<button data-nav="${i}" class="${on?'on':''}">${t}</button>`}).join('');
+  const html=NAVS.map(([t,v],i)=>{const on=typeof v=='object'&&v.g==F.g&&v.s==F.s&&!F.m;return `<button data-nav="${i}" class="${on?'on':''}">${t}</button>`}).join('');
   $('nav').innerHTML=html; $('mnav').innerHTML=html;
 }
 [$('nav'),$('mnav')].forEach(n=>n.onclick=e=>{const b=e.target.closest('[data-nav]');if(!b)return;const v=NAVS[b.dataset.nav][1];$('mnav').classList.remove('on');
+  if(v=='marcas'){marcas(true);return}
   if(typeof v=='string'){document.querySelector(v).scrollIntoView({behavior:'smooth'});return}
-  F={...v};aplica();scrollTo({top:0,behavior:'smooth'})});
-$('segG').onclick=e=>{const b=e.target.closest('button');if(b){F.g=b.dataset.g;F.f='';aplica(L[act]&&L[act].c)}};
-$('segS').onclick=e=>{const b=e.target.closest('button');if(b){F.s=b.dataset.s;F.f='';aplica(L[act]&&L[act].c)}};
-$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.f=b.dataset.f;aplica(L[act]&&L[act].c);
+  F={...v,m:''};aplica();scrollTo({top:0,behavior:'smooth'})});
+$('segG').onclick=e=>{const b=e.target.closest('button');if(b){F.g=b.dataset.g;F.f='';F.m='';aplica(L[act]&&L[act].c)}};
+$('segS').onclick=e=>{const b=e.target.closest('button');if(b){F.s=b.dataset.s;F.f='';F.m='';aplica(L[act]&&L[act].c)}};
+$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-marcas')){marcas(true);return}if(b.hasAttribute('data-quita-m')){F.m='';aplica();return}F.f=b.dataset.f;aplica(L[act]&&L[act].c);
   const nb=$('fams').querySelector('.on'); nb&&nb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 
 /* ===================== carrusel 3D ===================== */
@@ -534,7 +554,7 @@ function nodo(i,entrada){
   const p=L[i]; el=document.createElement('div'); el.className='b'+(entrada?' entra':'');
   el.style.setProperty('--d',(-(i*.53)%5)+'s'); el.style.setProperty('--e',entrada||'0s');
   el.innerHTML=`<div class="f"><img src="${foto(p.c)}" alt="${esc(p.n)}, ${esc(p.m)}" decoding="async" draggable="false"><div class="brillo" style="--m:url('${foto(p.c)}')"></div></div>${(e=>e&&e!='Listo para entregar'?`<span class="chapa" data-e="${esc(e)}">${esc(e)}</span>`:'')(etis(p.c)[0])}`;
-  el.onclick=()=>{ if(drag&&drag.movio) return; i===act?abrir(el):ir(i) };
+  el.onclick=()=>{ if(drag&&drag.movio) return; if(i===act) abrir(el); else { ir(i); setTimeout(()=>abrir(pool.get(i)),420) } };
   el.style.transition='none'; scene.appendChild(el); pool.set(i,el); el._nuevo=true; return el;
 }
 function pinta(frac=0,entrada=false){
@@ -570,12 +590,13 @@ function ir(i,entrada){
   [1,2,-1].forEach(k=>{const q=L[((act+k)%N+N)%N]; if(q) new Image().src=foto(q.c)});
   reinicia(); guardaURL($('det').classList.contains('abierto'));
 }
-function reinicia(){ clearInterval(auto); auto=setInterval(()=>{ if(!$('det').classList.contains('abierto')&&!document.hidden&&scrollY<innerHeight*.5&&!drag&&!$('cajon').classList.contains('on')&&!$('cBusca').classList.contains('on')) ir(act+1) },4200) }
+function reinicia(){ clearInterval(auto); auto=setInterval(()=>{ if(!$('det').classList.contains('abierto')&&!document.hidden&&scrollY<innerHeight*.5&&!drag&&!$('cajon').classList.contains('on')&&!$('cBusca').classList.contains('on')&&!$('cMarcas').classList.contains('on')&&Date.now()-toque>12000) ir(act+1) },4200) }
+let toque=0; ['pointerdown','touchstart','wheel'].forEach(t=>addEventListener(t,()=>toque=Date.now(),{passive:true,capture:true}));
 $('ant').onclick=()=>ir(act-1); $('sig').onclick=()=>ir(act+1);
 
 const hero=$('inicio');
 hero.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.fams,.seg'))return; drag={x:e.clientX,movio:false}; pool.forEach(b=>b.style.transition='none') });
-addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-drag.x; if(Math.abs(dx)>6) drag.movio=true; if(drag.movio) pinta(-dx/medidas().paso) });
+addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-drag.x; if(Math.abs(dx)>12) drag.movio=true; if(drag.movio) pinta(-dx/medidas().paso) });
 const suelta=e=>{ if(!drag)return; const dx=e.clientX-drag.x; pool.forEach(b=>b.style.transition=''); const n=Math.round(-dx/medidas().paso); if(drag.movio) ir(act+n); else pinta(); setTimeout(()=>drag=null,0) };
 addEventListener('pointerup',suelta); addEventListener('pointercancel',suelta);
 hero.style.touchAction='pan-y';
@@ -695,11 +716,25 @@ function busca(){
     :`<p class="nada">No lo encontramos. <a href="${waLink('Hola Arpeggio, ¿tienen '+raw+'?')}" target="_blank" rel="noopener">Pídelo por WhatsApp</a></p>`;
 }
 $('q').oninput=busca;
+function pintaMarcas(){
+  const q=norm($('qm').value.trim()), cnt={};
+  TODOS.forEach(p=>{cnt[p.m]=cnt[p.m]||{n:0,s:p.s,c:p.c};cnt[p.m].n++});
+  const grupos=[['disenador','Diseñador'],['arabes','Árabes'],['nicho','Nicho']].map(([k,t])=>{
+    const ms=Object.keys(cnt).filter(m=>cnt[m].s==k&&(!q||norm(m).includes(q))).sort((a,b)=>a.localeCompare(b,'es'));
+    return ms.length?`<h4>${t}<small>${ms.length} marcas</small></h4><div class="lmar">${ms.map(m=>`<button data-m="${esc(m)}"><img src="${foto(cnt[m].c)}" alt="" loading="lazy"><b>${esc(m)}</b><span>${cnt[m].n} perfume${cnt[m].n==1?'':'s'}</span></button>`).join('')}</div>`:''}).join('');
+  $('lm').innerHTML=grupos||'<p class="nada">No encontramos esa marca.</p>';
+}
+function marcas(on){ $('cMarcas').classList.toggle('on',on); $('mnav').classList.remove('on'); if(on){ $('qm').value=''; pintaMarcas(); $('lm').scrollTop=0 } }
+function verMarca(m){ marcas(false); cerrar(); F={g:'',s:'',f:'',m}; aplica(); scrollTo({top:0,behavior:'smooth'}) }
+$('qm').oninput=pintaMarcas; $('mCerrar').onclick=()=>marcas(false);
+$('lm').onclick=e=>{const b=e.target.closest('[data-m]');if(b)verMarca(b.dataset.m)};
+$('iMarca').onclick=()=>{const p=L[act];if(p)verMarca(p.m)};
+$('dMarca').onclick=()=>{const p=L[act];if(p)verMarca(p.m)};
 const capa=on=>{$('cBusca').classList.toggle('on',on);if(on)setTimeout(()=>$('q').focus(),80)};
 $('bBusca').onclick=()=>capa(true); $('bCerrarB').onclick=()=>capa(false);
 $('res').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;capa(false);irA(b.dataset.c,true)};
 function irA(c,abre){
-  if(!L.some(p=>p.c==c)) F={g:'',s:'',f:''};
+  if(!L.some(p=>p.c==c)) F={g:'',s:'',f:'',m:''};
   aplica(c); scrollTo({top:0}); if(abre) setTimeout(()=>abrir(),650);
 }
 
@@ -712,7 +747,7 @@ function fila(){
     tren._clave=clave;
     tren.innerHTML=lista.map(p=>`<img src="${foto(p.c)}" alt="${esc(p.n)}" data-c="${p.c}" loading="lazy" draggable="false">`).join('');
   }
-  const nom=F.f||(F.s?SECC[F.s]:F.g=='M'?'Mujeres':F.g=='H'?'Hombres':'Colección');
+  const nom=F.m||F.f||(F.s?SECC[F.s]:F.g=='M'?'Mujeres':F.g=='H'?'Hombres':'Colección');
   $('filaLbl').textContent=nom; $('filaTit').innerHTML=`${L.length} aroma${L.length==1?'':'s'}.<br>Un frasco.`;
   mueveFila();
 }
@@ -781,16 +816,16 @@ addEventListener('keydown',e=>{
   if(e.key=='ArrowRight') ab?detSalta(1):ir(act+1);
   if(e.key=='ArrowLeft') ab?detSalta(-1):ir(act-1);
   if(e.key=='Enter'&&!ab&&scrollY<innerHeight*.5) abrir();
-  if(e.key=='Escape'){ cerrar(); cajon(false); capa(false); $('mnav').classList.remove('on') }
+  if(e.key=='Escape'){ marcas(false); cerrar(); cajon(false); capa(false); $('mnav').classList.remove('on') }
   if(e.key=='/'){ e.preventDefault(); capa(true) }
 });
 function guardaURL(det){
-  const q=new URLSearchParams(); if(F.g)q.set('g',F.g); if(F.s)q.set('s',F.s); if(F.f)q.set('f',F.f); if(L[act])q.set('c',L[act].c); if(det)q.set('ver','1');
+  const q=new URLSearchParams(); if(F.g)q.set('g',F.g); if(F.s)q.set('s',F.s); if(F.f)q.set('f',F.f); if(F.m)q.set('m',F.m); if(L[act])q.set('c',L[act].c); if(det)q.set('ver','1');
   try{history.replaceState(null,'','?'+q)}catch(e){}
 }
 (function inicio(){
   const q=new URLSearchParams(location.search);
-  F={g:q.get('g')||'',s:q.get('s')||'',f:q.get('f')||''};
+  F={g:q.get('g')||'',s:q.get('s')||'',f:q.get('f')||'',m:q.get('m')||''};
   aplica(q.get('c')||undefined); pintaCarro();
   if(q.get('ver')) setTimeout(()=>abrir(),900);
   const t0=Date.now(), MIN=2600;                     // la entrada se ve al menos 2.6 s
@@ -798,6 +833,6 @@ function guardaURL(det){
   const im=pool.get(act)?.querySelector('img'); if(im&&!im.complete){ im.onload=fin; setTimeout(fin,4000) } else fin();
 })();
 </script>
-<script src="pro.js"></script>
+<script src="pro.js?v=1796986355"></script>
 </body>
 </html>
