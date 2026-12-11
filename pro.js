@@ -186,14 +186,25 @@ if(RS.length){
   let aviso=null; const b=$('bApp');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;b.hidden=false});
   addEventListener('appinstalled',()=>{b.hidden=true;$('cApp').classList.remove('on');toast('¡Listo! Arpeggio quedó instalada')});
-  if(!yaEsApp && (ios||android||location.protocol=='https:')) b.hidden=false;
-  const PASOS=ios?`<ol><li>Toca <b>Compartir</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> abajo en Safari.</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. Ya está en tu pantalla.</li></ol>`
-    :android?`<ol><li>Toca los <b>tres puntitos ⋮</b> arriba en Chrome.</li><li>Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>`
-    :`<ol><li>En Chrome, toca el ícono de <b>instalar</b> al final de la barra de dirección (una pantallita con flecha).</li><li>O en el menú <b>⋮ → Transmitir, guardar y compartir → Instalar página como app</b>.</li><li>Confirma con <b>Instalar</b>. Queda en tus aplicaciones.</li></ol>`;
+  const WEB='https://arpeggioperfumeria.github.io/';
+  const local=location.protocol=='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const dentroDeApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\/|Snapchat|WhatsApp/i.test(ua);
+  const iosOtro=ios&&/CriOS|FxiOS|EdgiOS/.test(ua);
+  if(!yaEsApp) b.hidden=false;
+  const SVGC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  function pasos(){
+    if(local) return `<p class="avi">Estás viendo la copia guardada en la computadora. Una copia así no se puede instalar: la app se descarga desde la página en internet.</p><a class="btn lleno" href="${WEB}" target="_blank" rel="noopener">Abrir arpeggioperfumeria.github.io</a>`;
+    if(dentroDeApp) return `<p class="avi">Estás dentro de ${/Instagram/i.test(ua)?'Instagram':/TikTok|musical_ly|Bytedance/i.test(ua)?'TikTok':/WhatsApp/i.test(ua)?'WhatsApp':'otra app'}, y desde ahí no se pueden instalar apps.</p><ol><li>Toca los <b>tres puntitos ⋯</b> arriba a la derecha.</li><li>Toca <b>${ios?'Abrir en Safari':'Abrir en Chrome'}</b> (o «Abrir en el navegador»).</li><li>Ahí toca otra vez el botón <b>Descargar</b>.</li></ol><button class="btn" data-copiar>Copiar el enlace</button>`;
+    if(iosOtro) return `<ol><li>Toca <b>Compartir</b> ${SVGC} en la barra de dirección.</li><li>Toca <b>Agregar a inicio</b> (si no sale, baja en la lista o toca «Más»).</li><li>Toca <b>Agregar</b>. Si no te sale, abre la página en <b>Safari</b> y repite.</li></ol>`;
+    if(ios) return `<ol><li>Toca <b>Compartir</b> ${SVGC} abajo en Safari.</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. Ya está en tu pantalla.</li></ol>`;
+    if(android) return `<ol><li>Toca los <b>tres puntitos ⋮</b> arriba en Chrome.</li><li>Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol><p class="avi">Si dice «Abrir en la app», ya la tienes instalada.</p>`;
+    return `<ol><li>En Chrome, toca el ícono de <b>instalar</b> al final de la barra de dirección (una pantallita con una flecha).</li><li>O en el menú <b>⋮ → Transmitir, guardar y compartir → Instalar página como app</b>.</li><li>Confirma con <b>Instalar</b>. Queda en tus aplicaciones.</li></ol><p class="avi">Si sale «Abrir en Arpeggio», ya la tienes instalada. En Safari de Mac: menú <b>Archivo → Agregar al Dock</b>.</p>`;
+  }
   b.onclick=async()=>{
-    if(aviso){ aviso.prompt(); const r=await aviso.userChoice; if(r.outcome=='accepted'){aviso=null;b.hidden=true} return }
-    $('aPasos').innerHTML=PASOS; $('cApp').classList.add('on');
+    if(aviso&&!local){ aviso.prompt(); const r=await aviso.userChoice; if(r.outcome=='accepted'){aviso=null;b.hidden=true} return }
+    $('aPasos').innerHTML=pasos(); $('cApp').classList.add('on');
   };
+  $('aPasos').onclick=async e=>{ if(e.target.closest('[data-copiar]')){ try{await navigator.clipboard.writeText(WEB);toast('Enlace copiado: pégalo en Safari o Chrome')}catch(_){toast(WEB)} } };
   $('aCerrar').onclick=()=>$('cApp').classList.remove('on');
   $('cApp').onclick=e=>{if(e.target.id=='cApp')$('cApp').classList.remove('on')};
   // atajo del ícono: "Encuentra tu aroma"

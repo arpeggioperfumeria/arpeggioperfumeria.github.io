@@ -215,3 +215,5 @@ button.marca:hover{text-decoration-color:currentColor;color:var(--ink)}
   .cet{display:none}
   .cbus,.cq{width:100%}.cq input{width:100%}.cbus select{width:100%}
 }
+.appi .avi{font-size:13.5px;color:var(--mute);line-height:1.5;margin:14px 0 4px;text-align:center}
+.appi .btn{margin-top:16px;justify-content:center}
